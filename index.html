@@ -12,6 +12,7 @@
   --gold:#f5c842;--gold2:#e8a820;
   --green:#5dcaa5;--green2:#1d9e75;
   --red:#e24b4a;--red2:#f09595;
+  --blue:#60a5fa;--blue2:#3b82f6;
   --bg:#071020;--bg2:#0a1628;--bg3:#0f1f35;--bg4:#1a2a4a;
   --surface:rgba(255,255,255,0.04);
   --border:rgba(255,255,255,0.1);
@@ -32,6 +33,9 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 .form-group label{display:block;font-size:.75rem;color:var(--text3);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em;}
 .form-group input{width:100%;padding:.75rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--text);font-size:.95rem;outline:none;transition:border-color .2s;}
 .form-group input:focus{border-color:var(--gold);}
+.form-group select{width:100%;padding:.75rem 1rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:var(--text);font-size:.95rem;outline:none;transition:border-color .2s;cursor:pointer;}
+.form-group select:focus{border-color:var(--gold);}
+.form-group select option{background:var(--bg3);color:var(--text);}
 .btn{width:100%;padding:.85rem;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .18s;letter-spacing:.02em;}
 .btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1000;}
 .btn-gold:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(245,200,66,.3);}
@@ -39,6 +43,8 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 .btn-ghost:hover{background:rgba(255,255,255,.12);}
 .btn-green{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;}
 .btn-green:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(93,202,165,.3);}
+.btn-blue{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;margin-top:.6rem;}
+.btn-blue:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(96,165,250,.3);}
 .btn:disabled{opacity:.3;cursor:not-allowed;transform:none!important;box-shadow:none!important;}
 .divider{text-align:center;color:var(--text4);margin:.8rem 0;font-size:.82rem;}
 .room-code-box{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.25);border-radius:12px;padding:1.2rem;text-align:center;margin:1rem 0;}
@@ -50,21 +56,44 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 .player-item{display:flex;align-items:center;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.88rem;}
 .dot{width:8px;height:8px;border-radius:50%;background:#4caf50;flex-shrink:0;}
 .dot.offline{background:#666;}
+.dot.bot{background:var(--blue);}
 .badge{font-size:.62rem;background:rgba(245,200,66,.18);color:var(--gold);padding:2px 7px;border-radius:4px;margin-left:auto;}
 .badge.me{background:rgba(93,202,165,.18);color:var(--green);}
+.badge.bot{background:rgba(96,165,250,.18);color:var(--blue);}
 .info-box{background:rgba(245,200,66,.07);border:1px solid rgba(245,200,66,.18);border-radius:9px;padding:.75rem 1rem;font-size:.82rem;color:var(--gold);text-align:center;margin-top:.8rem;}
 .error-box{background:rgba(226,75,74,.07);border:1px solid rgba(226,75,74,.2);border-radius:9px;padding:.75rem 1rem;font-size:.82rem;color:var(--red2);text-align:center;margin-top:.8rem;}
 
+/* BOT SETUP PANEL */
+.bot-setup-panel{background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2);border-radius:14px;padding:1rem;margin-top:1rem;}
+.bot-setup-panel h3{font-size:.78rem;color:var(--blue);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.8rem;}
+.bot-count-row{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;}
+.bot-count-row label{font-size:.8rem;color:var(--text2);flex:1;}
+.bot-stepper{display:flex;align-items:center;gap:.4rem;}
+.step-btn{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:var(--text);cursor:pointer;font-size:1rem;font-weight:700;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.step-btn:hover{background:rgba(255,255,255,.15);}
+.step-val{font-size:1.1rem;font-weight:900;color:var(--blue);min-width:24px;text-align:center;}
+.diff-row{display:flex;gap:.4rem;flex-wrap:wrap;}
+.diff-btn{flex:1;padding:.4rem;border-radius:7px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text3);font-size:.72rem;font-weight:700;cursor:pointer;transition:all .15s;min-width:60px;text-align:center;}
+.diff-btn.active{background:rgba(96,165,250,.2);border-color:var(--blue);color:var(--blue);}
+.diff-btn:hover{background:rgba(255,255,255,.1);}
+
+/* BOT indicator on chip */
+.bot-chip-badge{font-size:.58rem;background:rgba(96,165,250,.2);color:var(--blue);padding:1px 5px;border-radius:3px;font-weight:700;}
+
 /* GAME SCREEN */
 #screen-game{background:var(--bg);flex-direction:column;}
-.game-header{background:rgba(0,0,0,.5);padding:.55rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem;color:var(--text3);}
+.game-header{background:rgba(0,0,0,.5);padding:.55rem 1rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.06);font-size:.78rem;color:var(--text3);position:relative;}
 .game-header b{color:var(--gold);}
 .game-header .round-badge{background:rgba(245,200,66,.12);color:var(--gold);padding:3px 10px;border-radius:6px;font-size:.75rem;font-weight:700;}
+.menu-btn{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text2);font-size:1.6rem;cursor:pointer;padding:8px;border-radius:8px;}
+.menu-btn:hover{background:rgba(255,255,255,.1);}
 .game-body{flex:1;display:flex;flex-direction:column;overflow-y:auto;}
 .players-strip{display:flex;gap:.5rem;padding:.7rem;overflow-x:auto;border-bottom:1px solid rgba(255,255,255,.05);}
 .player-chip{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.55rem .75rem;min-width:100px;flex-shrink:0;transition:all .25s;}
 .player-chip.my-chip{border-color:var(--green);}
+.player-chip.bot-chip-border{border-color:rgba(96,165,250,.3);}
 .player-chip.active-chip{border-color:var(--gold);background:rgba(245,200,66,.07);box-shadow:0 0 14px rgba(245,200,66,.12);}
+.player-chip.active-chip.bot-active{border-color:var(--blue);background:rgba(96,165,250,.07);box-shadow:0 0 14px rgba(96,165,250,.12);}
 .player-chip.elim-chip{opacity:.35;border-color:var(--red);}
 .player-chip.pending-show-chip{border-color:var(--green);background:rgba(93,202,165,.08);animation:showPulse 1.5s infinite;}
 @keyframes showPulse{0%,100%{box-shadow:0 0 8px rgba(93,202,165,.2);}50%{box-shadow:0 0 18px rgba(93,202,165,.5);}}
@@ -75,6 +104,12 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 .timer-bar{height:3px;background:rgba(255,255,255,.08);border-radius:2px;margin-top:.4rem;overflow:hidden;}
 .timer-fill{height:100%;background:var(--gold);border-radius:2px;transition:width 1s linear;}
 .timer-fill.hot{background:var(--red);}
+/* Bot thinking animation */
+.bot-thinking{display:flex;gap:3px;align-items:center;margin-top:.3rem;}
+.bot-thinking span{width:5px;height:5px;border-radius:50%;background:var(--blue);animation:botThink .8s ease infinite;}
+.bot-thinking span:nth-child(2){animation-delay:.15s;}
+.bot-thinking span:nth-child(3){animation-delay:.3s;}
+@keyframes botThink{0%,100%{opacity:.3;transform:scale(.8);}50%{opacity:1;transform:scale(1.3);}}
 .table-center{display:flex;align-items:center;justify-content:center;gap:2rem;padding:1.2rem;flex-wrap:wrap;}
 .pile-wrap{display:flex;flex-direction:column;align-items:center;gap:.4rem;cursor:pointer;}
 .pile-wrap:hover .card{transform:translateY(-4px);}
@@ -109,6 +144,7 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 @keyframes showBtnPulse{0%,100%{box-shadow:0 0 10px rgba(93,202,165,.4);}50%{box-shadow:0 0 24px rgba(93,202,165,.8);}}
 .turn-msg{font-size:.8rem;color:var(--gold);animation:blink 1.4s infinite;}
 .wait-msg{font-size:.8rem;color:var(--text3);}
+.bot-turn-msg{font-size:.8rem;color:var(--blue);display:flex;align-items:center;gap:.5rem;}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
 .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;z-index:200;backdrop-filter:blur(5px);}
 .modal-bg.show{display:flex;}
@@ -130,565 +166,165 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 .winner-screen h1{font-size:2.4rem;font-weight:900;color:var(--gold);margin-bottom:.4rem;}
 .winner-screen p{color:var(--text2);font-size:1rem;margin-bottom:2rem;}
 
-/* Add these styles */
-.game-header { position: relative; }
-.menu-btn {
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: var(--text2);
-  font-size: 1.6rem;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 8px;
-}
-.menu-btn:hover { background: rgba(255,255,255,.1); }
-
 /* GAME MENU */
-#game-menu {
-  position: fixed;
-  top: 68px;
-  right: 12px;
-  background: var(--bg3);
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 12px;
-  padding: 8px 0;
-  width: 230px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.7);
-  z-index: 450;
-  display: none;
-  flex-direction: column;
-}
-#game-menu.show { display: flex; }
-.menu-item {
-  padding: 14px 20px;
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  font-size: .93rem;
-}
-.menu-item:hover { background: rgba(255,255,255,.1); }
+#game-menu{position:fixed;top:68px;right:12px;background:var(--bg3);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:8px 0;width:230px;box-shadow:0 10px 30px rgba(0,0,0,.7);z-index:450;display:none;flex-direction:column;}
+#game-menu.show{display:flex;}
+.menu-item{padding:14px 20px;color:var(--text);display:flex;align-items:center;gap:12px;cursor:pointer;font-size:.93rem;}
+.menu-item:hover{background:rgba(255,255,255,.1);}
 
-/* ── CHAT ── */
-#chat-fab{
-  position:fixed;bottom:5.5rem;right:1rem;z-index:400;
-  width:50px;height:50px;border-radius:50%;
-  background:linear-gradient(135deg,var(--green),var(--green2));
-  border:none;cursor:pointer;font-size:1.3rem;
-  box-shadow:0 4px 16px rgba(29,158,117,.5);
-  display:none;align-items:center;justify-content:center;
-  transition:transform .18s;
-}
+/* CHAT */
+#chat-fab{position:fixed;bottom:5.5rem;right:1rem;z-index:400;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--green),var(--green2));border:none;cursor:pointer;font-size:1.3rem;box-shadow:0 4px 16px rgba(29,158,117,.5);display:none;align-items:center;justify-content:center;transition:transform .18s;}
 #chat-fab:hover{transform:scale(1.08);}
 #chat-fab.visible{display:flex;}
-#chat-unread{
-  position:absolute;top:-4px;right:-4px;
-  background:var(--red);color:#fff;
-  font-size:.6rem;font-weight:900;
-  width:18px;height:18px;border-radius:50%;
-  display:none;align-items:center;justify-content:center;
-  border:2px solid var(--bg);
-}
+#chat-unread{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;font-size:.6rem;font-weight:900;width:18px;height:18px;border-radius:50%;display:none;align-items:center;justify-content:center;border:2px solid var(--bg);}
 #chat-unread.show{display:flex;}
-
-#chat-panel{
-  position:fixed;bottom:0;right:0;z-index:399;
-  width:320px;max-width:96vw;
-  background:var(--bg3);border:1px solid rgba(255,255,255,.1);
-  border-radius:16px 16px 0 0;
-  display:none;flex-direction:column;
-  max-height:420px;
-  box-shadow:0 -4px 24px rgba(0,0,0,.5);
-}
+#chat-panel{position:fixed;bottom:0;right:0;z-index:399;width:320px;max-width:96vw;background:var(--bg3);border:1px solid rgba(255,255,255,.1);border-radius:16px 16px 0 0;display:none;flex-direction:column;max-height:420px;box-shadow:0 -4px 24px rgba(0,0,0,.5);}
 #chat-panel.open{display:flex;}
-.chat-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:.65rem 1rem;border-bottom:1px solid rgba(255,255,255,.07);
-  font-size:.82rem;font-weight:700;color:var(--text2);
-  cursor:pointer;user-select:none;
-}
+.chat-header{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1rem;border-bottom:1px solid rgba(255,255,255,.07);font-size:.82rem;font-weight:700;color:var(--text2);cursor:pointer;user-select:none;}
 .chat-header span{color:var(--green);}
-#chat-msgs{
-  flex:1;overflow-y:auto;padding:.6rem .8rem;
-  display:flex;flex-direction:column;gap:.45rem;
-  scroll-behavior:smooth;
-}
-.chat-msg{
-  background:rgba(255,255,255,.05);border-radius:10px;
-  padding:.4rem .65rem;font-size:.78rem;line-height:1.4;
-  border-left:2px solid rgba(255,255,255,.12);
-}
+#chat-msgs{flex:1;overflow-y:auto;padding:.6rem .8rem;display:flex;flex-direction:column;gap:.45rem;scroll-behavior:smooth;}
+.chat-msg{background:rgba(255,255,255,.05);border-radius:10px;padding:.4rem .65rem;font-size:.78rem;line-height:1.4;border-left:2px solid rgba(255,255,255,.12);}
 .chat-msg.mine{border-left-color:var(--green);background:rgba(93,202,165,.08);}
+.chat-msg.bot-msg{border-left-color:var(--blue);background:rgba(96,165,250,.06);}
 .chat-msg .cm-name{font-weight:700;font-size:.7rem;color:var(--gold);margin-bottom:.1rem;}
 .chat-msg.mine .cm-name{color:var(--green);}
+.chat-msg.bot-msg .cm-name{color:var(--blue);}
 .chat-msg .cm-time{font-size:.62rem;color:var(--text4);margin-left:.4rem;}
 .chat-msg .cm-text{color:var(--text);word-break:break-word;}
-
-.chat-input-row{
-  display:flex;align-items:center;gap:.4rem;
-  padding:.5rem .7rem;border-top:1px solid rgba(255,255,255,.07);
-}
-#chat-inp{
-  flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
-  border-radius:8px;color:var(--text);font-size:.82rem;padding:.4rem .7rem;outline:none;
-}
+.chat-input-row{display:flex;align-items:center;gap:.4rem;padding:.5rem .7rem;border-top:1px solid rgba(255,255,255,.07);}
+#chat-inp{flex:1;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text);font-size:.82rem;padding:.4rem .7rem;outline:none;}
 #chat-inp:focus{border-color:var(--green);}
-.chat-send-btn{
-  background:var(--green2);border:none;color:#fff;
-  border-radius:8px;padding:.4rem .75rem;cursor:pointer;font-size:.82rem;font-weight:700;
-  transition:background .15s;
-}
+.chat-send-btn{background:var(--green2);border:none;color:#fff;border-radius:8px;padding:.4rem .75rem;cursor:pointer;font-size:.82rem;font-weight:700;transition:background .15s;}
 .chat-send-btn:hover{background:var(--green);}
-#emoji-btn{
-  background:none;border:none;cursor:pointer;font-size:1.1rem;padding:.2rem .3rem;
-  border-radius:6px;transition:background .15s;
-}
+#emoji-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:.2rem .3rem;border-radius:6px;transition:background .15s;}
 #emoji-btn:hover{background:rgba(255,255,255,.08);}
-#emoji-picker{
-  position:absolute;bottom:100%;right:.7rem;
-  background:var(--bg4);border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;padding:.5rem .6rem;
-  display:none;flex-wrap:wrap;gap:.3rem;max-width:220px;
-  box-shadow:0 -4px 16px rgba(0,0,0,.4);z-index:500;
-}
+#emoji-picker{position:absolute;bottom:100%;right:.7rem;background:var(--bg4);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:.5rem .6rem;display:none;flex-wrap:wrap;gap:.3rem;max-width:220px;box-shadow:0 -4px 16px rgba(0,0,0,.4);z-index:500;}
 #emoji-picker.open{display:flex;}
 .ep-btn{background:none;border:none;cursor:pointer;font-size:1.1rem;line-height:1;padding:.15rem;border-radius:4px;transition:transform .1s;}
 .ep-btn:hover{transform:scale(1.25);}
 .typing-indicator{font-size:.68rem;color:var(--text3);padding:.2rem .8rem;min-height:1.2rem;}
 
-/* ══════════════════════════════════════════
-   ENHANCED UX — TABLE FEEL & ANIMATIONS
-   ══════════════════════════════════════════ */
+/* Enhanced game table */
+#screen-game{background:radial-gradient(ellipse at 50% 40%,#1a4a2a 0%,#0d3018 40%,#071020 100%)!important;}
+.game-body{background:repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,.007) 10px,rgba(255,255,255,.007) 20px);}
+.table-center{background:radial-gradient(ellipse at 50% 50%,rgba(29,120,60,.18) 0%,transparent 70%);border-radius:20px;border:1px solid rgba(255,255,255,.04);}
+.card{box-shadow:0 4px 12px rgba(0,0,0,.4),0 1px 3px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8)!important;transition:all .2s cubic-bezier(.34,1.56,.64,1)!important;}
+.card:not(.empty-slot):not(.back-card):hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.5)!important;}
+.card.selected-card{transform:translateY(-14px) scale(1.05)!important;box-shadow:0 12px 28px rgba(245,200,66,.5)!important;}
+.card.back-card{background:linear-gradient(145deg,#1e3f70,#0e2448)!important;}
+.card.back-card::before{content:'';position:absolute;inset:4px;border-radius:5px;border:1px solid rgba(255,255,255,.12);}
+.player-chip{transition:all .3s ease!important;position:relative;overflow:visible!important;}
+.player-chip.active-chip{border-color:var(--gold)!important;background:rgba(245,200,66,.1)!important;box-shadow:0 0 0 2px rgba(245,200,66,.25),0 0 20px rgba(245,200,66,.2)!important;transform:scale(1.04);}
+.player-chip.my-chip.active-chip{border-color:var(--green)!important;box-shadow:0 0 0 2px rgba(93,202,165,.3),0 0 25px rgba(93,202,165,.25)!important;}
+.player-chip.active-chip.bot-active{border-color:var(--blue)!important;box-shadow:0 0 0 2px rgba(96,165,250,.3),0 0 20px rgba(96,165,250,.2)!important;}
+.timer-bar{height:4px!important;border-radius:3px!important;margin-top:.5rem!important;}
+.timer-fill{transition:width .8s linear,background .5s ease!important;}
+.timer-fill.hot{background:var(--red)!important;animation:timerPulse 1s ease infinite;}
+@keyframes timerPulse{0%,100%{opacity:1}50%{opacity:.6}}
 
-/* Felt table background */
-#screen-game {
-  background: radial-gradient(ellipse at 50% 40%, #1a4a2a 0%, #0d3018 40%, #071020 100%) !important;
-}
-.game-body {
-  background: repeating-linear-gradient(
-    45deg, transparent, transparent 10px, rgba(255,255,255,.007) 10px, rgba(255,255,255,.007) 20px
-  );
-}
-.table-center {
-  background: radial-gradient(ellipse at 50% 50%, rgba(29,120,60,.18) 0%, transparent 70%);
-  border-radius: 20px;
-  border: 1px solid rgba(255,255,255,.04);
-}
+#your-turn-banner{position:fixed;top:0;left:0;right:0;z-index:500;pointer-events:none;display:flex;flex-direction:column;align-items:center;transform:translateY(-100%);transition:transform .4s cubic-bezier(.34,1.56,.64,1);}
+#your-turn-banner.show{transform:translateY(0);}
+.ytb-inner{background:linear-gradient(135deg,rgba(245,200,66,.95),rgba(232,168,32,.95));color:#1a1000;padding:.6rem 2.5rem;border-radius:0 0 16px 16px;font-size:1.05rem;font-weight:900;letter-spacing:.04em;box-shadow:0 8px 24px rgba(245,200,66,.4);display:flex;align-items:center;gap:.5rem;}
+.ytb-icon{font-size:1.2rem;animation:ytbPulse .6s ease infinite alternate;}
+@keyframes ytbPulse{to{transform:scale(1.25);}}
 
-/* Enhanced cards */
-.card {
-  box-shadow: 0 4px 12px rgba(0,0,0,.4), 0 1px 3px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.8) !important;
-  transition: all .2s cubic-bezier(.34,1.56,.64,1) !important;
-}
-.card:not(.empty-slot):not(.back-card):hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,.5) !important; }
-.card.selected-card { transform: translateY(-14px) scale(1.05) !important; box-shadow: 0 12px 28px rgba(245,200,66,.5) !important; }
-.card.back-card { background: linear-gradient(145deg, #1e3f70, #0e2448) !important; }
-.card.back-card::before { content:''; position:absolute; inset:4px; border-radius:5px; border:1px solid rgba(255,255,255,.12); }
+#pick-helper{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(93,202,165,.15);border:1px solid rgba(93,202,165,.4);border-radius:20px;padding:.45rem 1.2rem;font-size:.82rem;color:var(--green);font-weight:700;pointer-events:none;opacity:0;transition:all .3s ease;white-space:nowrap;z-index:100;}
+#pick-helper.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-/* Player chips enhanced */
-.player-chip { transition: all .3s ease !important; position: relative; overflow: visible !important; }
-.player-chip.active-chip {
-  border-color: var(--gold) !important;
-  background: rgba(245,200,66,.1) !important;
-  box-shadow: 0 0 0 2px rgba(245,200,66,.25), 0 0 20px rgba(245,200,66,.2) !important;
-  transform: scale(1.04);
-}
-.player-chip.my-chip.active-chip {
-  border-color: var(--green) !important;
-  box-shadow: 0 0 0 2px rgba(93,202,165,.3), 0 0 25px rgba(93,202,165,.25) !important;
-}
+#float-msg{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.8);z-index:600;pointer-events:none;opacity:0;text-align:center;transition:all .25s cubic-bezier(.34,1.56,.64,1);}
+#float-msg.show{opacity:1;transform:translate(-50%,-50%) scale(1);}
+.float-msg-inner{background:rgba(10,22,40,.96);border:2px solid var(--gold);border-radius:16px;padding:1rem 2rem;font-size:1.3rem;font-weight:900;color:var(--gold);box-shadow:0 8px 32px rgba(0,0,0,.6);}
+.float-msg-inner.green-msg{border-color:var(--green);color:var(--green);}
+.float-msg-inner.red-msg{border-color:var(--red);color:var(--red2);}
+.float-msg-inner.blue-msg{border-color:var(--blue);color:var(--blue);}
 
-/* Circular timer ring */
-.chip-timer-ring {
-  position: absolute;
-  top: -4px; left: -4px; right: -4px; bottom: -4px;
-  border-radius: 14px;
-  pointer-events: none;
-}
-.chip-timer-ring svg {
-  position: absolute; inset: 0; width: 100%; height: 100%;
-}
+.table-center.pick-phase .pile-wrap:hover .card,.table-center.pick-phase .pile-wrap:hover .back-card{box-shadow:0 0 0 3px var(--gold),0 0 20px rgba(245,200,66,.35)!important;transform:translateY(-6px)!important;}
 
-/* Timer bar enhanced */
-.timer-bar { height: 4px !important; border-radius: 3px !important; margin-top: .5rem !important; }
-.timer-fill { transition: width .8s linear, background .5s ease !important; }
-.timer-fill.hot { background: var(--red) !important; animation: timerPulse 1s ease infinite; }
-@keyframes timerPulse { 0%,100%{opacity:1} 50%{opacity:.6} }
+@keyframes cardFlyOut{0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1;}100%{transform:translate(0,-60px) scale(.7) rotate(5deg);opacity:0;}}
+.card.flying-out{animation:cardFlyOut .35s ease forwards;pointer-events:none;}
+@keyframes cardFlyIn{0%{transform:translateY(-30px) scale(.8);opacity:0;}100%{transform:translateY(0) scale(1);opacity:1;}}
+.card.flying-in{animation:cardFlyIn .3s cubic-bezier(.34,1.56,.64,1) forwards;}
 
-/* YOUR TURN overlay */
-#your-turn-banner {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
-  pointer-events: none;
-  display: flex; flex-direction: column; align-items: center;
-  transform: translateY(-100%);
-  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
-}
-#your-turn-banner.show { transform: translateY(0); }
-.ytb-inner {
-  background: linear-gradient(135deg, rgba(245,200,66,.95), rgba(232,168,32,.95));
-  color: #1a1000;
-  padding: .6rem 2.5rem;
-  border-radius: 0 0 16px 16px;
-  font-size: 1.05rem;
-  font-weight: 900;
-  letter-spacing: .04em;
-  box-shadow: 0 8px 24px rgba(245,200,66,.4);
-  display: flex; align-items: center; gap: .5rem;
-}
-.ytb-icon { font-size: 1.2rem; animation: ytbPulse .6s ease infinite alternate; }
-@keyframes ytbPulse { to { transform: scale(1.25); } }
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:700;overflow:hidden;}
+.confetti-piece{position:absolute;width:10px;height:10px;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(720deg);opacity:0;}}
 
-/* PICK HINT */
-.pick-highlight .pile-wrap .card { 
-  box-shadow: 0 0 0 3px var(--green), 0 0 20px rgba(93,202,165,.4) !important;
-  animation: pickGlow 1s ease infinite alternate;
-}
-@keyframes pickGlow { 0%{box-shadow:0 0 0 2px var(--green), 0 0 12px rgba(93,202,165,.3)!important;} 100%{box-shadow:0 0 0 3px var(--green), 0 0 24px rgba(93,202,165,.5)!important;} }
+.winner-screen{background:radial-gradient(ellipse at 50% 40%,#1a3a5c 0%,#071020 70%)!important;}
+.winner-spotlight{position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:400px;background:radial-gradient(ellipse at 50% 0%,rgba(245,200,66,.25) 0%,transparent 70%);pointer-events:none;}
+#screen-winner{position:relative;overflow:hidden;}
 
-/* PICK HELPER TEXT */
-#pick-helper {
-  position: fixed;
-  bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px);
-  background: rgba(93,202,165,.15);
-  border: 1px solid rgba(93,202,165,.4);
-  border-radius: 20px;
-  padding: .45rem 1.2rem;
-  font-size: .82rem;
-  color: var(--green);
-  font-weight: 700;
-  pointer-events: none;
-  opacity: 0;
-  transition: all .3s ease;
-  white-space: nowrap;
-  z-index: 100;
-}
-#pick-helper.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.score-tbl .w-row td{color:var(--green)!important;background:rgba(93,202,165,.06);}
+.chip-status{display:inline-block;font-size:.58rem;padding:1px 5px;border-radius:4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:.2rem;}
+.status-playing{background:rgba(93,202,165,.2);color:var(--green);}
+.status-picking{background:rgba(245,200,66,.2);color:var(--gold);animation:blink 1s infinite;}
+.status-dropped{background:rgba(226,75,74,.2);color:var(--red2);}
+.status-winner{background:rgba(245,200,66,.3);color:var(--gold);}
+.status-left{background:rgba(255,255,255,.1);color:var(--text4);}
+.status-out{background:rgba(226,75,74,.15);color:var(--red);}
+.status-afk{background:rgba(245,200,66,.15);color:var(--gold);font-size:.55rem;}
+.status-thinking{background:rgba(96,165,250,.2);color:var(--blue);animation:blink .8s infinite;}
 
-/* FLOATING FEEDBACK */
-#float-msg {
-  position: fixed;
-  top: 50%; left: 50%; transform: translate(-50%, -50%) scale(.8);
-  z-index: 600;
-  pointer-events: none;
-  opacity: 0;
-  text-align: center;
-  transition: all .25s cubic-bezier(.34,1.56,.64,1);
-}
-#float-msg.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.float-msg-inner {
-  background: rgba(10,22,40,.96);
-  border: 2px solid var(--gold);
-  border-radius: 16px;
-  padding: 1rem 2rem;
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--gold);
-  box-shadow: 0 8px 32px rgba(0,0,0,.6);
-}
-.float-msg-inner.green-msg { border-color: var(--green); color: var(--green); }
-.float-msg-inner.red-msg { border-color: var(--red); color: var(--red2); }
+#mute-btn{position:fixed;bottom:10.5rem;right:1rem;z-index:400;width:40px;height:40px;border-radius:50%;background:rgba(10,22,40,.85);border:1px solid rgba(255,255,255,.15);cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;transition:all .2s;}
+#mute-btn.visible{display:flex;}
+#mute-btn:hover{background:rgba(255,255,255,.1);}
 
-/* CARD DROP animation */
-@keyframes cardFlyOut {
-  0% { transform: translate(0,0) scale(1) rotate(0deg); opacity:1; }
-  100% { transform: translate(0, -60px) scale(.7) rotate(5deg); opacity:0; }
-}
-.card.flying-out { animation: cardFlyOut .35s ease forwards; pointer-events: none; }
+.result-cards-reveal{display:flex;flex-wrap:nowrap;gap:6px;justify-content:flex-start;align-items:flex-end;margin:8px 0 12px 0;overflow-x:auto;padding:4px 0;scrollbar-width:thin;}
+.result-cards-reveal .card{width:42px!important;height:62px!important;font-size:.72rem!important;flex-shrink:0;border-radius:7px!important;box-shadow:0 3px 8px rgba(0,0,0,0.4);}
+.result-cards-reveal .winner-card-glow{box-shadow:0 0 12px rgba(245,200,66,.45);border:1px solid rgba(245,200,66,.7);}
+.result-cards-reveal .card.joker-glow{font-size:.85rem!important;}
+.result-cards-reveal .card .card-val{font-size:.72rem!important;line-height:1!important;}
+.result-cards-reveal .card .card-suit{font-size:.58rem!important;}
+.result-tbl{border-collapse:collapse;width:100%;}
+.result-tbl tr.result-player-header td{padding:.55rem .6rem .15rem;border-top:1px solid rgba(255,255,255,.07);}
+.result-tbl tr.result-player-header:first-child td{border-top:none;}
+.result-tbl tr.result-cards-row td{padding:.1rem .6rem .5rem;border-bottom:none;}
+.result-name-cell{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.result-name{font-weight:800;font-size:.9rem;color:var(--text);}
+.result-name em{font-style:normal;color:var(--text3);font-size:.78rem;}
+.result-status-badge{font-size:.68rem;font-weight:700;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.08);color:var(--text2);}
+.w-row .result-status-badge{background:rgba(93,202,165,.2);color:var(--green);}
+.p-row .result-status-badge{background:rgba(226,75,74,.2);color:var(--red2);}
+.result-pts-inline{font-size:.76rem;color:var(--text3);margin-left:auto;white-space:nowrap;}
+.w-row .result-pts-inline{color:var(--green);}
+.p-row .result-pts-inline{color:var(--red2);}
+.result-cards-cell{text-align:left;}
+.result-cards-reveal::-webkit-scrollbar{height:3px;}
+.result-cards-reveal::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px;}
+@keyframes scorePop{0%{transform:scale(1);}40%{transform:scale(1.35);color:var(--gold);}100%{transform:scale(1);}}
+.score-popping{animation:scorePop .5s ease;}
+.my-hand-wrap.my-turn-glow{border-top:1px solid rgba(245,200,66,.35)!important;box-shadow:0 -4px 20px rgba(245,200,66,.1)!important;background:rgba(245,200,66,.04)!important;}
+@keyframes invalidShake{0%,100%{transform:translateX(0);}15%{transform:translateX(-8px);}30%{transform:translateX(8px);}45%{transform:translateX(-6px);}60%{transform:translateX(6px);}75%{transform:translateX(-3px);}90%{transform:translateX(3px);}}
+.shaking{animation:invalidShake .5s ease;}
+@keyframes tablePulse{0%,100%{box-shadow:0 0 0 0 rgba(245,200,66,0);}50%{box-shadow:0 0 0 8px rgba(245,200,66,.12);}}
+.table-pulse{animation:tablePulse .8s ease;}
 
-/* CARD PICK animation */
-@keyframes cardFlyIn {
-  0% { transform: translateY(-30px) scale(.8); opacity:0; }
-  100% { transform: translateY(0) scale(1); opacity:1; }
-}
-.card.flying-in { animation: cardFlyIn .3s cubic-bezier(.34,1.56,.64,1) forwards; }
+#auto-next-countdown{margin-top:1.2rem;display:flex;flex-direction:column;align-items:center;gap:.35rem;}
+.anr-bar-wrap{width:100%;max-width:260px;height:4px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;}
+.anr-bar-fill{height:100%;background:var(--green);border-radius:3px;transition:width 1s linear,background .4s ease;}
+.anr-text{font-size:.88rem;font-weight:700;color:var(--text2);letter-spacing:.01em;transition:color .3s ease;}
+.anr-text.anr-hot{color:var(--gold);animation:anrPulse .6s ease infinite alternate;}
+@keyframes anrPulse{from{transform:scale(1);opacity:1;}to{transform:scale(1.08);opacity:.85;}}
 
-/* TABLE PULSE on turn start */
-@keyframes tablePulse {
-  0%,100% { box-shadow: 0 0 0 0 rgba(245,200,66,0); }
-  50% { box-shadow: 0 0 0 8px rgba(245,200,66,.12); }
-}
-.table-pulse { animation: tablePulse .8s ease; }
+#round-transition-overlay{position:fixed;inset:0;z-index:700;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,16,32,.92);pointer-events:none;opacity:0;transition:opacity .35s ease;}
+#round-transition-overlay.show{opacity:1;pointer-events:all;}
+.rto-inner{text-align:center;}
+.rto-emoji{font-size:3.5rem;animation:rtoSpin .7s ease infinite alternate;display:block;margin-bottom:.6rem;}
+@keyframes rtoSpin{from{transform:rotate(-12deg) scale(.95);}to{transform:rotate(12deg) scale(1.08);}}
+.rto-title{font-size:1.6rem;font-weight:900;color:var(--gold);letter-spacing:-.5px;}
+.rto-sub{font-size:.95rem;color:var(--text3);margin-top:.3rem;}
+.table-dealing{animation:dealGlow 1.2s ease;}
+@keyframes dealGlow{0%{box-shadow:none;}40%{box-shadow:0 0 60px rgba(93,202,165,.35),0 0 30px rgba(245,200,66,.2);}100%{box-shadow:none;}}
+.score-tbl .w-row td:first-child::before{content:'🏆 ';}
 
-/* CONFETTI */
-.confetti-container {
-  position: fixed; inset: 0; pointer-events: none; z-index: 700; overflow: hidden;
-}
-.confetti-piece {
-  position: absolute;
-  width: 10px; height: 10px;
-  animation: confettiFall linear forwards;
-}
-@keyframes confettiFall {
-  0% { transform: translateY(-20px) rotate(0deg); opacity:1; }
-  100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
-}
+/* Difficulty badge on winner screen */
+.diff-badge{display:inline-block;background:rgba(96,165,250,.15);color:var(--blue);border:1px solid rgba(96,165,250,.3);border-radius:6px;padding:2px 10px;font-size:.75rem;font-weight:700;margin-left:.4rem;}
 
-/* WINNER SPOTLIGHT */
-.winner-screen {
-  background: radial-gradient(ellipse at 50% 40%, #1a3a5c 0%, #071020 70%) !important;
-}
-.winner-spotlight {
-  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-  width: 300px; height: 400px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(245,200,66,.25) 0%, transparent 70%);
-  pointer-events: none;
-}
-#screen-winner { position: relative; overflow: hidden; }
-
-/* SCORE TBL enhanced */
-.score-tbl .w-row td { 
-  color: var(--green) !important;
-  background: rgba(93,202,165,.06);
-}
-/* .score-tbl .w-row td:first-child::before { content: '🏆 '; } */
-
-/* STATUS BADGES on chips */
-.chip-status {
-  display: inline-block;
-  font-size: .58rem;
-  padding: 1px 5px;
-  border-radius: 4px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  margin-top: .2rem;
-}
-.status-playing { background: rgba(93,202,165,.2); color: var(--green); }
-.status-picking { background: rgba(245,200,66,.2); color: var(--gold); animation: blink 1s infinite; }
-.status-dropped { background: rgba(226,75,74,.2); color: var(--red2); }
-.status-winner  { background: rgba(245,200,66,.3); color: var(--gold); }
-.status-left    { background: rgba(255,255,255,.1); color: var(--text4); }
-.status-out     { background: rgba(226,75,74,.15); color: var(--red); }
-.status-afk     { background: rgba(245,200,66,.15); color: var(--gold); font-size:.55rem; }
-
-/* MUTE BUTTON */
-#mute-btn {
-  position: fixed; bottom: 10.5rem; right: 1rem; z-index: 400;
-  width: 40px; height: 40px; border-radius: 50%;
-  background: rgba(10,22,40,.85); border: 1px solid rgba(255,255,255,.15);
-  cursor: pointer; font-size: 1rem;
-  display: none; align-items: center; justify-content: center;
-  transition: all .2s;
-}
-#mute-btn.visible { display: flex; }
-#mute-btn:hover { background: rgba(255,255,255,.1); }
-
-/* TURN SKIPPED toast styling */
-.toast.skip-toast { border-color: rgba(226,75,74,.4) !important; color: var(--red2) !important; }
-.toast.pick-toast { border-color: rgba(93,202,165,.4) !important; color: var(--green) !important; }
-.toast.win-toast  { border-color: rgba(245,200,66,.4) !important; color: var(--gold) !important; }
-
-/* ROUND RESULT ENHANCED */
-.result-cards-reveal {
-  display: flex; 
-  flex-wrap: nowrap; 
-  gap: 6px; 
-  justify-content: flex-start;
-  align-items: flex-end;
-  margin: 8px 0 12px 0;
-  overflow-x: auto;
-  padding: 4px 0;
-  scrollbar-width: thin;
-}
-
-.result-cards-reveal .card {
-  width: 42px !important; 
-  height: 62px !important;
-  font-size: .72rem !important;
-  flex-shrink: 0;
-  border-radius: 7px !important;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.4);
-}
-
-.result-cards-reveal .winner-card-glow {
-  box-shadow: 0 0 12px rgba(245,200,66,.45);
-  border: 1px solid rgba(245,200,66,.7);
-  transform: none !important;
-  margin: 0 !important;
-  position: relative;
-  top: 0 !important;
-}
-
-.result-cards-reveal .card.joker-glow {
-  font-size: .85rem !important;
-}
-.result-cards-reveal .card .card-val { font-size: .72rem !important; line-height: 1 !important; }
-.result-cards-reveal .card .card-suit { font-size: .58rem !important; }
-/* RESULT TABLE REDESIGN */
-.result-tbl { border-collapse: collapse; width: 100%; }
-.result-tbl tr.result-player-header td { padding: .55rem .6rem .15rem; border-top: 1px solid rgba(255,255,255,.07); }
-.result-tbl tr.result-player-header:first-child td { border-top: none; }
-.result-tbl tr.result-cards-row td { padding: .1rem .6rem .5rem; border-bottom: none; }
-.result-name-cell { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-.result-name { font-weight: 800; font-size: .9rem; color: var(--text); }
-.result-name em { font-style: normal; color: var(--text3); font-size: .78rem; }
-.result-status-badge {
-  font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 20px;
-  background: rgba(255,255,255,.08); color: var(--text2);
-}
-.w-row .result-status-badge { background: rgba(93,202,165,.2); color: var(--green); }
-.p-row .result-status-badge { background: rgba(226,75,74,.2); color: var(--red2); }
-.result-pts-inline { font-size: .76rem; color: var(--text3); margin-left: auto; white-space: nowrap; }
-.w-row .result-pts-inline { color: var(--green); }
-.p-row .result-pts-inline { color: var(--red2); }
-.result-cards-cell { text-align: left; }
-.result-cards-reveal::-webkit-scrollbar { height: 3px; }
-.result-cards-reveal::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 3px; }
-
-@keyframes cardReveal {
-  from { transform: rotateY(90deg) scale(.5); opacity:0; }
-  to   { transform: rotateY(0) scale(1); opacity:1; }
-}
-
-/* SCORE CHANGE ANIM */
-@keyframes scorePop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.35); color: var(--gold); }
-  100% { transform: scale(1); }
-}
-.score-popping { animation: scorePop .5s ease; }
-
-/* MY HAND GLOW on turn */
-.my-hand-wrap.my-turn-glow {
-  border-top: 1px solid rgba(245,200,66,.35) !important;
-  box-shadow: 0 -4px 20px rgba(245,200,66,.1) !important;
-  background: rgba(245,200,66,.04) !important;
-}
-
-/* INVALID SHAKE */
-@keyframes invalidShake {
-  0%,100% { transform: translateX(0); }
-  15% { transform: translateX(-8px); }
-  30% { transform: translateX(8px); }
-  45% { transform: translateX(-6px); }
-  60% { transform: translateX(6px); }
-  75% { transform: translateX(-3px); }
-  90% { transform: translateX(3px); }
-}
-.shaking { animation: invalidShake .5s ease; }
-
-/* PICK PILES hover glow */
-.table-center.pick-phase .pile-wrap:hover .card,
-.table-center.pick-phase .pile-wrap:hover .back-card {
-  box-shadow: 0 0 0 3px var(--gold), 0 0 20px rgba(245,200,66,.35) !important;
-  transform: translateY(-6px) !important;
-}
-
-/* RESPONSIVE */
-@media (max-width:480px) {
-  .card { width:46px !important; height:68px !important; }
-  .card-val { font-size:.85rem !important; }
-  .table-center { gap:1rem !important; padding:.8rem !important; }
-  .players-strip { padding:.5rem !important; }
-  .player-chip { min-width:85px !important; }
-}
-
-/* REDUCED MOTION */
-@media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* ── AUTO NEXT ROUND COUNTDOWN ── */
-#auto-next-countdown {
-  margin-top: 1.2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .35rem;
-}
-.anr-bar-wrap {
-  width: 100%;
-  max-width: 260px;
-  height: 4px;
-  background: rgba(255,255,255,.1);
-  border-radius: 3px;
-  overflow: hidden;
-}
-.anr-bar-fill {
-  height: 100%;
-  background: var(--green);
-  border-radius: 3px;
-  transition: width 1s linear, background .4s ease;
-}
-.anr-text {
-  font-size: .88rem;
-  font-weight: 700;
-  color: var(--text2);
-  letter-spacing: .01em;
-  transition: color .3s ease;
-}
-.anr-text.anr-hot {
-  color: var(--gold);
-  animation: anrPulse .6s ease infinite alternate;
-}
-@keyframes anrPulse {
-  from { transform: scale(1);   opacity: 1;  }
-  to   { transform: scale(1.08); opacity: .85; }
-}
-
-/* ── ROUND TRANSITION OVERLAY ── */
-#round-transition-overlay {
-  position: fixed; inset: 0; z-index: 700;
-  display: flex; flex-direction: column;
-  align-items: center; justify-content: center;
-  background: rgba(7,16,32,.92);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .35s ease;
-}
-#round-transition-overlay.show { opacity: 1; pointer-events: all; }
-.rto-inner {
-  text-align: center;
-}
-.rto-emoji {
-  font-size: 3.5rem;
-  animation: rtoSpin .7s ease infinite alternate;
-  display: block;
-  margin-bottom: .6rem;
-}
-@keyframes rtoSpin {
-  from { transform: rotate(-12deg) scale(.95); }
-  to   { transform: rotate(12deg)  scale(1.08); }
-}
-.rto-title {
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: var(--gold);
-  letter-spacing: -.5px;
-}
-.rto-sub {
-  font-size: .95rem;
-  color: var(--text3);
-  margin-top: .3rem;
-}
-/* table glow during deal */
-.table-dealing {
-  animation: dealGlow 1.2s ease;
-}
-@keyframes dealGlow {
-  0%   { box-shadow: none; }
-  40%  { box-shadow: 0 0 60px rgba(93,202,165,.35), 0 0 30px rgba(245,200,66,.2); }
-  100% { box-shadow: none; }
-}
-
-/* w-row trophy only in score-tbl (not result-tbl) */
-.score-tbl .w-row td:first-child::before { content: '🏆 '; }
-/* result-tbl winner cell — no trophy prefix, badge already has 🏆 label */
-.result-tbl .w-row .result-name::before { content: ''; }
-
+@media (max-width:480px){.card{width:46px!important;height:68px!important;}.card-val{font-size:.85rem!important;}.table-center{gap:1rem!important;padding:.8rem!important;}.players-strip{padding:.5rem!important;}.player-chip{min-width:85px!important;}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
 </style>
 </head>
 <body>
 
-<!-- ROUND TRANSITION OVERLAY -->
 <div id="round-transition-overlay">
   <div class="rto-inner">
     <span class="rto-emoji">🃏</span>
@@ -702,7 +338,7 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
   <div style="align-items:center;justify-content:center;display:flex;flex-direction:column;min-height:100vh;padding:1.5rem;">
     <div class="logo">
       <h1>🃏 Least Count</h1>
-      <p>Real-time Multiplayer Rummy · Up to 10 Players</p>
+      <p>Real-time Multiplayer Rummy · Play vs Friends or Computer</p>
     </div>
     <div class="lobby-card" id="lobby-card">
       <h2>Enter Your Name</h2>
@@ -718,10 +354,10 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
 <!-- GAME SCREEN -->
 <div id="screen-game" class="screen">
   <div class="game-header">
-  <span>Room: <b id="hdr-room"></b></span>
-  <span>You: <b id="hdr-me"></b></span>
-  <div class="round-badge" id="hdr-round">Round 1</div>
-  <button class="menu-btn" onclick="toggleGameMenu()">☰</button>
+    <span>Room: <b id="hdr-room"></b></span>
+    <span>You: <b id="hdr-me"></b></span>
+    <div class="round-badge" id="hdr-round">Round 1</div>
+    <button class="menu-btn" onclick="toggleGameMenu()">☰</button>
   </div>
   <div class="game-body">
     <div class="players-strip" id="players-strip"></div>
@@ -774,16 +410,10 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
   <div class="modal-box" id="modal-box"></div>
 </div>
 
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
-<!-- CHAT FAB -->
-<button id="chat-fab" onclick="toggleChat()">
-  💬
-  <div id="chat-unread">0</div>
-</button>
+<button id="chat-fab" onclick="toggleChat()">💬<div id="chat-unread">0</div></button>
 
-<!-- CHAT PANEL -->
 <div id="chat-panel">
   <div class="chat-header" onclick="toggleChat()">
     <span>💬 Room Chat</span>
@@ -792,327 +422,538 @@ html,body{height:100%;font-family:'Segoe UI',system-ui,sans-serif;background:var
   <div id="chat-msgs"></div>
   <div class="typing-indicator" id="typing-indicator"></div>
   <div class="chat-input-row" style="position:relative;">
-    <div id="emoji-picker">
-      <!-- populated by JS -->
-    </div>
+    <div id="emoji-picker"></div>
     <button id="emoji-btn" onclick="toggleEmojiPicker()">😀</button>
     <input id="chat-inp" type="text" placeholder="Type a message…" maxlength="200"
-      onkeydown="if(event.key==='Enter')sendChatMsg()"
-      oninput="onChatTyping()">
+      onkeydown="if(event.key==='Enter')sendChatMsg()" oninput="onChatTyping()">
     <button class="chat-send-btn" onclick="sendChatMsg()">Send</button>
   </div>
 </div>
 
 <script>
-// ───────────────────────────────────────
-// FIREBASE INIT
-// ───────────────────────────────────────
-const firebaseConfig = {
-  apiKey:"AIzaSyCkiDBcNgdilIL-y1fzsjBqhyYHzxTxROE",
-  authDomain:"least-count-a215e.firebaseapp.com",
-  databaseURL:"https://least-count-a215e-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId:"least-count-a215e",
-  storageBucket:"least-count-a215e.firebasestorage.app",
-  messagingSenderId:"214149894809",
-  appId:"1:214149894809:web:59c2a0acb9b20cd19f1e08",
-  measurementId:"G-YSDHFKTD15"
-};
+// ─── FIREBASE ───
+const firebaseConfig={apiKey:"AIzaSyCkiDBcNgdilIL-y1fzsjBqhyYHzxTxROE",authDomain:"least-count-a215e.firebaseapp.com",databaseURL:"https://least-count-a215e-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"least-count-a215e",storageBucket:"least-count-a215e.firebasestorage.app",messagingSenderId:"214149894809",appId:"1:214149894809:web:59c2a0acb9b20cd19f1e08",measurementId:"G-YSDHFKTD15"};
 firebase.initializeApp(firebaseConfig);
-const db = firebase.database();
+const db=firebase.database();
 
-document.addEventListener('click', () => SoundManager.unlock(), { once: true });
-document.addEventListener('DOMContentLoaded', () => { initEnhancedUI(); });
-// Also init on next tick in case DOM is already ready
-setTimeout(initEnhancedUI, 0);
+document.addEventListener('click',()=>SoundManager.unlock(),{once:true});
+document.addEventListener('DOMContentLoaded',()=>{initEnhancedUI();});
+setTimeout(initEnhancedUI,0);
 
-// ───────────────────────────────────────
-// STATE
-// ───────────────────────────────────────
-let myId        = 'p_' + Math.random().toString(36).substr(2,9);
-let myName      = '';
-let roomId      = '';
-let gameSnap    = null;
-let selected    = [];
-let hasPicked   = false;
-let timerInt    = null;
-let roomRef     = null;
-let _autoActing = false;
-let resultShown = false;
+// ─── STATE ───
+let myId='p_'+Math.random().toString(36).substr(2,9);
+let myName='';
+let roomId='';
+let gameSnap=null;
+let selected=[];
+let hasPicked=false;
+let timerInt=null;
+let roomRef=null;
+let _autoActing=false;
+let resultShown=false;
 
-// ───────────────────────────────────────
-// FEATURE 1 — SORT HAND
-// ───────────────────────────────────────
-function sortHand(cards) {
-  const order   = {A:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,J:11,Q:12,K:13};
-  const suitOrd = {'♠':1,'♥':2,'♦':3,'♣':4};
-  return [...cards].sort((a,b) => {
-    if (a.isJoker && !b.isJoker) return 1;
-    if (!a.isJoker && b.isJoker) return -1;
-    if (a.isJoker && b.isJoker) return 0;
-    const vd = (order[a.value]||99) - (order[b.value]||99);
-    if (vd !== 0) return vd;
-    return (suitOrd[a.suit]||9) - (suitOrd[b.suit]||9);
-  });
+// ════════════════════════════════════════
+// 🤖 BOT CONFIGURATION
+// ════════════════════════════════════════
+const BOT_NAMES=['Alex','Maya','Raj','Sara','Leo','Priya','Zoe','Arjun','Nina','Dev'];
+const BOT_EMOJIS=['🤖','🦾','🎮','⚡','🎯','🔮','🎲','💫','🌟','🏆'];
+
+let botDifficulty='medium'; // easy | medium | hard
+let botCount=1;
+
+// Thinking delays by difficulty (ms)
+const BOT_THINK_DELAY={
+  easy:  {min:1800,max:3200},
+  medium:{min:1000,max:2000},
+  hard:  {min:600, max:1200}
+};
+
+// ─── BOT ID HELPERS ───
+function isBot(pid){return typeof pid==='string'&&pid.startsWith('bot_');}
+function amLeaderForBots(r){
+  // The leader is the first non-bot connected player
+  const connected=Object.entries(r.players||{})
+    .filter(([pid,p])=>!isBot(pid)&&p.connected&&!p.left&&!p.eliminated)
+    .map(([pid])=>pid).sort();
+  return connected.length>0&&connected[0]===myId;
 }
 
-// ───────────────────────────────────────
-// FEATURE 2 — CHAT STATE
-// ───────────────────────────────────────
-let chatOpen       = false;
-let unreadCount    = 0;
-let chatRef        = null;
-let typingTimeout  = null;
-let _lastTypingSet = 0;
-
-const EMOJIS = ['😀','😂','❤️','🔥','😎','👍','🎉','😡','😭','🃏','🤔','😅','🙏','💪','✨','🥳','😤','👀','💀','🤣'];
-
-function initEmojiPicker() {
-  const ep = document.getElementById('emoji-picker');
-  ep.innerHTML = EMOJIS.map(e =>
-    `<button class="ep-btn" onclick="insertEmoji('${e}')">${e}</button>`
-  ).join('');
+function createBotPlayer(idx,difficulty){
+  const name=BOT_NAMES[idx%BOT_NAMES.length];
+  const emoji=BOT_EMOJIS[idx%BOT_EMOJIS.length];
+  const botId='bot_'+Math.random().toString(36).substr(2,8);
+  return{
+    id:botId,name:`${emoji} ${name}`,
+    score:0,eliminated:false,isBot:true,
+    difficulty:difficulty||botDifficulty,
+    connected:true
+  };
 }
 
-function toggleEmojiPicker() {
-  const ep = document.getElementById('emoji-picker');
-  ep.classList.toggle('open');
+// ════════════════════════════════════════
+// 🤖 BOT AI LOGIC
+// ════════════════════════════════════════
+
+function botThinkDelay(difficulty){
+  const d=BOT_THINK_DELAY[difficulty||'medium'];
+  return d.min+Math.random()*(d.max-d.min);
 }
 
-function insertEmoji(e) {
-  const inp = document.getElementById('chat-inp');
-  inp.value += e;
-  inp.focus();
-  document.getElementById('emoji-picker').classList.remove('open');
-}
-
-function toggleChat() {
-  chatOpen = !chatOpen;
-  const panel = document.getElementById('chat-panel');
-  const fab   = document.getElementById('chat-fab');
-  if (chatOpen) {
-    panel.classList.add('open');
-    fab.textContent = '✕';
-    document.getElementById('chat-fab').appendChild(document.getElementById('chat-unread'));
-    unreadCount = 0;
-    updateUnreadBadge();
-    scrollChatToBottom();
-  } else {
-    panel.classList.remove('open');
-    fab.innerHTML = '💬<div id="chat-unread" class="' + (unreadCount>0?'show':'') + '">' + (unreadCount||'0') + '</div>';
+function getBotDecision_Drop(hand,lastDroppedValue,difficulty){
+  // Returns {indices:[],noPickNeeded:bool} or null if no valid move
+  const nonJokers=hand.map((c,i)=>({c,i})).filter(({c})=>!c.isJoker);
+  
+  // Group by value
+  const groups={};
+  for(const{c,i}of nonJokers){
+    if(!groups[c.value])groups[c.value]=[];
+    groups[c.value].push({c,i});
   }
-}
-
-function updateUnreadBadge() {
-  const badge = document.getElementById('chat-unread');
-  if (!badge) return;
-  if (!chatOpen && unreadCount > 0) {
-    badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
-    badge.classList.add('show');
-  } else {
-    badge.classList.remove('show');
-  }
-}
-
-function scrollChatToBottom() {
-  const el = document.getElementById('chat-msgs');
-  if (el) el.scrollTop = el.scrollHeight;
-}
-
-function fmtTime(ts) {
-  const d = new Date(ts);
-  let h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
-  h = h % 12 || 12;
-  return h + ':' + String(m).padStart(2,'0') + ' ' + ap;
-}
-
-function startChatListener() {
-  if (!roomId) return;
-  chatRef = db.ref(`rooms/${roomId}/chatMessages`).limitToLast(50);
-  chatRef.on('value', snap => {
-    const msgs = snap.val();
-    const el   = document.getElementById('chat-msgs');
-    if (!el) return;
-    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 40;
-    if (!msgs) { el.innerHTML = '<div style="text-align:center;color:var(--text4);font-size:.75rem;margin-top:1rem;">No messages yet. Say hi! 👋</div>'; return; }
-    el.innerHTML = Object.values(msgs).sort((a,b)=>a.timestamp-b.timestamp).map(m => {
-      const mine = m.senderId === myId;
-      return `<div class="chat-msg${mine?' mine':''}">
-        <div><span class="cm-name">${m.senderName}${mine?' (you)':''}</span><span class="cm-time">${fmtTime(m.timestamp)}</span></div>
-        <div class="cm-text">${escHtml(m.text)}</div>
-      </div>`;
-    }).join('');
-    if (atBottom || chatOpen) scrollChatToBottom();
-    if (!chatOpen) {
-      unreadCount++;
-      updateUnreadBadge();
+  
+  // Score each group option
+  const options=[];
+  for(const[val,cards]of Object.entries(groups)){
+    const matchesLast=lastDroppedValue&&val===lastDroppedValue;
+    for(let n=1;n<=Math.min(cards.length,4);n++){
+      const indices=cards.slice(0,n).map(x=>x.i);
+      const noPickNeeded=matchesLast||(n>=3);
+      const cardValue=parseInt(val)||(['J','Q','K'].includes(val)?10:val==='A'?1:0);
+      // Score = how desirable is this drop
+      let score=0;
+      if(noPickNeeded) score+=20; // Big bonus for not needing to pick
+      if(n>=2) score+=n*5;        // Bonus for multi-drop
+      score+=cardValue;            // Prefer dropping high-value cards
+      if(difficulty==='hard'){
+        // Hard: drop highest value sets that save jokers
+        score+=cardValue*2;
+      }
+      options.push({indices,val,n,noPickNeeded,score});
     }
-  });
-
-  // Typing indicator listener
-  db.ref(`rooms/${roomId}/typing`).on('value', snap => {
-    const typers = snap.val() || {};
-    const names  = Object.entries(typers)
-      .filter(([pid, v]) => pid !== myId && v && (Date.now() - v < 5000))
-      .map(([pid]) => {
-        const p = gameSnap && gameSnap.players && gameSnap.players[pid];
-        return p ? p.name : '?';
-      });
-    const el = document.getElementById('typing-indicator');
-    if (el) el.textContent = names.length ? names.join(', ') + (names.length===1?' is ':' are ') + 'typing…' : '';
-  });
-}
-
-function escHtml(s) {
-  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-async function sendChatMsg() {
-  const inp  = document.getElementById('chat-inp');
-  const text = (inp.value || '').trim();
-  if (!text || !roomId) return;
-  inp.value = '';
-  document.getElementById('emoji-picker').classList.remove('open');
-
-  const msgRef = db.ref(`rooms/${roomId}/chatMessages`).push();
-  await msgRef.set({
-    senderId:   myId,
-    senderName: myName,
-    text:       text,
-    timestamp:  Date.now()
-  });
-  // Clear typing flag
-  db.ref(`rooms/${roomId}/typing/${myId}`).remove();
-  clearTimeout(typingTimeout);
-}
-
-function onChatTyping() {
-  const now = Date.now();
-  if (now - _lastTypingSet > 3000) {
-    _lastTypingSet = now;
-    db.ref(`rooms/${roomId}/typing/${myId}`).set(now);
   }
-  clearTimeout(typingTimeout);
-  typingTimeout = setTimeout(() => {
-    db.ref(`rooms/${roomId}/typing/${myId}`).remove();
-  }, 4000);
-}
-
-// ───────────────────────────────────────
-// CARD HELPERS
-// ───────────────────────────────────────
-const SUITS = ['♠','♥','♦','♣'];
-const VALS  = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
-
-function cardScore(c) {
-  if (!c || c.isJoker) return 0;
-  if (c.value==='A') return 1;
-  if (['J','Q','K'].includes(c.value)) return 10;
-  return parseInt(c.value);
-}
-function handTotal(cards) { return (cards||[]).reduce((s,c)=>s+cardScore(c),0); }
-function isRed(suit)      { return suit==='♥'||suit==='♦'; }
-
-function cryptoRandom(min,max) {
-  const range=max-min+1, buf=new Uint32Array(1);
-  const limit=Math.floor(0x100000000/range)*range;
-  let rand;
-  do { crypto.getRandomValues(buf); rand=buf[0]; } while(rand>=limit);
-  return min+(rand%range);
-}
-
-function shuffleDeck(cards) {
-  const deck=[...cards];
-  for(let i=deck.length-1;i>0;i--){const j=cryptoRandom(0,i);[deck[i],deck[j]]=[deck[j],deck[i]];}
-  return deck;
-}
-
-function validateDeck(deck,label) {
-  const ids=new Set(); let hasDup=false;
-  for(const c of deck){if(ids.has(c.id)){hasDup=true;}ids.add(c.id);}
-  if(!hasDup) console.log(`[DECK] OK (${label}):${ids.size}`);
-  else console.warn(`[DECK] FAIL (${label})`);
-  return !hasDup;
-}
-
-function preventHeavyRepeats(deck) {
-  if(deck.length<6) return deck;
-  const r=[...deck]; let cv=null,cc=0;
-  for(let i=0;i<Math.min(r.length,20);i++){
-    const v=r[i].value;
-    if(v===cv){cc++;if(cc>=3){const si=Math.min(i+1+Math.floor((r.length-i-1)*0.3),r.length-1);if(si>i&&r[si].value!==v){[r[i],r[si]]=[r[si],r[i]];cv=r[i].value;cc=1;}}}
-    else{cv=v;cc=1;}
+  
+  if(!options.length) return null;
+  
+  // Sort by score desc and pick top choice
+  // Easy: sometimes picks suboptimally
+  options.sort((a,b)=>b.score-a.score);
+  
+  if(difficulty==='easy'&&Math.random()<0.35){
+    // Easy bots sometimes make a random valid choice
+    return options[Math.floor(Math.random()*options.length)];
   }
-  return r;
+  return options[0];
 }
 
-function buildDeck() {
-  let deck=[],id=0;
-  for(let copy=0;copy<2;copy++)
-    for(let s of SUITS)
-      for(let v of VALS)
-        deck.push({id:id++,value:v,suit:s,isPrinted:false,isJoker:false});
-  for(let i=0;i<4;i++) deck.push({id:id++,value:'PJ',suit:'',isPrinted:true,isJoker:true});
-  return deck;
+function getBotDecision_Pick(discardTop,hand,difficulty){
+  // Returns 'discard' or 'deck'
+  if(!discardTop||discardTop.isJoker) return 'discard'; // always take joker
+  
+  const topValue=discardTop.value;
+  const topScore=parseInt(topValue)||(['J','Q','K'].includes(topValue)?10:topValue==='A'?1:0);
+  
+  // Check if discard top matches something in hand (would make a pair)
+  const hasMatchingValue=hand.some(c=>!c.isJoker&&c.value===topValue);
+  
+  if(difficulty==='easy'){
+    return Math.random()<0.4?'discard':'deck'; // easy mostly picks deck
+  }
+  if(difficulty==='medium'){
+    if(hasMatchingValue&&topScore<=7) return 'discard';
+    if(topScore<=4) return 'discard';
+    return 'deck';
+  }
+  if(difficulty==='hard'){
+    // Hard: pick discard if it creates a pair/triple, and it's not too high value to keep
+    if(hasMatchingValue) return 'discard';
+    if(topScore<=3) return 'discard';
+    return 'deck';
+  }
+  return 'deck';
 }
 
-function applyJokers(deck,jokerVal) {
-  return deck.map(c=>({...c,isJoker:c.isPrinted||c.value===jokerVal}));
+function botShouldShow(hand,difficulty){
+  const score=handTotal(hand);
+  const thresholds={easy:0,medium:3,hard:5};
+  return score<=thresholds[difficulty||'medium'];
 }
 
-// ───────────────────────────────────────
-// UI HELPERS
-// ───────────────────────────────────────
-function showScreen(id) {
-  document.querySelectorAll('.screen,.winner-screen').forEach(el=>el.classList.remove('active'));
-  document.getElementById('screen-'+id).classList.add('active');
+// Main bot action executor — called by leader
+let _botActing=false;
+async function executeBotTurn(r,botId){
+  if(_botActing)return;
+  _botActing=true;
+  const bot=r.players[botId];
+  if(!bot)return;
+  const diff=bot.difficulty||'medium';
+  const delay=botThinkDelay(diff);
+  
+  try{
+    await sleep(delay);
+    
+    // Re-fetch fresh state
+    const snap=await db.ref('rooms/'+roomId).get();
+    const fresh=snap.val();
+    if(!fresh||fresh.currentTurnId!==botId||fresh.status!=='playing')return;
+    
+    const phase=fresh.phase||'drop';
+    const hand=[...(fresh.hands?.[botId]||[])];
+    
+    // PENDING SHOW
+    if(fresh.pendingShowPlayerId===botId&&hand.length===0){
+      if(fresh.currentTurnId===botId){
+        await endRound(fresh,botId,'empty_hand');
+        return;
+      }
+    }
+    
+    if(phase==='drop'){
+      const score=handTotal(hand);
+      // Check if bot can show
+      if(botShouldShow(hand,diff)){
+        await sleep(300);
+        await endRound(fresh,botId,'show');
+        toast(`🤖 ${bot.name} declared SHOW! (${score} pts)`);
+        SoundManager.play('validDeclare');
+        return;
+      }
+      
+      // Pick cards to drop
+      const lastVal=fresh.lastDroppedValue||null;
+      const decision=getBotDecision_Drop(hand,lastVal,diff);
+      if(!decision){
+        // No valid non-joker drop — skip turn (shouldn't happen normally)
+        await advanceTurn(fresh);
+        return;
+      }
+      
+      const{indices,val,noPickNeeded}=decision;
+      const sortedIdx=[...indices].sort((a,b)=>b-a);
+      let newHand=[...hand];
+      const dropped=sortedIdx.map(i=>newHand.splice(i,1)[0]);
+      newHand=sortHand(newHand);
+      
+      const handWillBeEmpty=newHand.length===0;
+      
+      if(handWillBeEmpty){
+        if(noPickNeeded){
+          const dp=[...(fresh.discardPile||[]),...dropped];
+          await db.ref('rooms/'+roomId).update({
+            [`hands/${botId}`]:newHand,discardPile:dp,pendingDroppedCards:null,
+            lastDroppedValue:val,pendingShowPlayerId:botId,phase:'drop',turnStartTime:Date.now()
+          });
+          await advanceTurn(fresh);
+        }else{
+          await db.ref('rooms/'+roomId).update({
+            [`hands/${botId}`]:newHand,pendingDroppedCards:dropped,
+            pendingShowPlayerId:null,lastDroppedValue:val,phase:'pick',turnStartTime:Date.now()
+          });
+          await sleep(botThinkDelay(diff));
+          await executeBotPickPhase(botId,fresh,newHand,diff);
+        }
+      }else if(noPickNeeded){
+        const dp=[...(fresh.discardPile||[]),...dropped];
+        await db.ref('rooms/'+roomId).update({
+          [`hands/${botId}`]:newHand,discardPile:dp,pendingDroppedCards:null,
+          lastDroppedValue:val,phase:'drop',turnStartTime:Date.now()
+        });
+        await advanceTurn(fresh);
+      }else{
+        await db.ref('rooms/'+roomId).update({
+          [`hands/${botId}`]:newHand,pendingDroppedCards:dropped,
+          lastDroppedValue:val,phase:'pick',turnStartTime:Date.now()
+        });
+        await sleep(botThinkDelay(diff));
+        await executeBotPickPhase(botId,fresh,newHand,diff);
+      }
+    }else if(phase==='pick'){
+      await executeBotPickPhase(botId,fresh,hand,diff);
+    }
+  }finally{_botActing=false;}
 }
 
+async function executeBotPickPhase(botId,oldFresh,currentHand,diff){
+  const snap=await db.ref('rooms/'+roomId).get();
+  const fresh=snap.val();
+  if(!fresh||fresh.status!=='playing')return;
+  
+  const dp=[...(fresh.discardPile||[])];
+  const discardTop=dp.length?dp[dp.length-1]:null;
+  const pendingRaw=fresh.pendingDroppedCards||[];
+  const pending=Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw);
+  
+  const pickFrom=getBotDecision_Pick(discardTop,currentHand,diff);
+  
+  let pickedCard;
+  let newDiscard;
+  
+  if(pickFrom==='discard'&&discardTop){
+    pickedCard=dp.pop();
+    newDiscard=[...dp,...pending];
+  }else{
+    let deck=[...(fresh.deck||[])];
+    if(!deck.length){
+      let discard=[...(fresh.discardPile||[])];
+      const topCard=discard.pop();
+      const newDeck=preventHeavyRepeats(shuffleDeck([...discard]));
+      await db.ref('rooms/'+roomId).update({deck:newDeck,discardPile:topCard?[topCard]:[]});
+      deck=newDeck;
+    }
+    pickedCard=deck.shift();
+    await db.ref('rooms/'+roomId).update({deck});
+    newDiscard=[...(fresh.discardPile||[]),...pending];
+  }
+  
+  if(!pickedCard)return;
+  
+  let hand=[...(fresh.hands?.[botId]||[])];
+  const pendingIds=new Set(pending.map(c=>c.id));
+  hand=hand.filter(c=>!pendingIds.has(c.id));
+  hand.push(pickedCard);
+  hand=sortHand(hand);
+  
+  await db.ref('rooms/'+roomId).update({
+    [`hands/${botId}`]:hand,discardPile:newDiscard,pendingDroppedCards:null,
+    lastDroppedValue:pending.length?pending[0].value:fresh.lastDroppedValue,
+    phase:'drop',turnStartTime:Date.now()
+  });
+  
+  await advanceTurn(fresh);
+}
+
+function sleep(ms){return new Promise(r=>setTimeout(r,ms));}
+
+// ─── BOT TURN WATCHER ───
+let _botWatcherActive=false;
+let _lastBotTurnTime=0;
+
+function checkAndRunBotTurn(r){
+  if(!r||r.status!=='playing')return;
+  const currentPid=r.currentTurnId;
+  if(!currentPid||!isBot(currentPid))return;
+  if(!amLeaderForBots(r))return; // only leader runs bots
+  if(_botActing)return;
+  
+  // Guard against re-running the same turn
+  const turnKey=currentPid+(r.turnStartTime||0);
+  if(turnKey===_lastBotTurnTime)return;
+  _lastBotTurnTime=turnKey;
+  
+  executeBotTurn(r,currentPid);
+}
+
+// ─── SORT HAND ───
+function sortHand(cards){
+  const order={A:1,2:2,3:3,4:4,5:5,6:6,7:7,8:8,9:9,10:10,J:11,Q:12,K:13};
+  const suitOrd={'♠':1,'♥':2,'♦':3,'♣':4};
+  return[...cards].sort((a,b)=>{
+    if(a.isJoker&&!b.isJoker)return 1;
+    if(!a.isJoker&&b.isJoker)return -1;
+    if(a.isJoker&&b.isJoker)return 0;
+    const vd=(order[a.value]||99)-(order[b.value]||99);
+    if(vd!==0)return vd;
+    return(suitOrd[a.suit]||9)-(suitOrd[b.suit]||9);
+  });
+}
+
+// ─── CHAT STATE ───
+let chatOpen=false,unreadCount=0,chatRef=null,typingTimeout=null,_lastTypingSet=0;
+const EMOJIS=['😀','😂','❤️','🔥','😎','👍','🎉','😡','😭','🃏','🤔','😅','🙏','💪','✨','🥳','😤','👀','💀','🤣'];
+
+function initEmojiPicker(){const ep=document.getElementById('emoji-picker');ep.innerHTML=EMOJIS.map(e=>`<button class="ep-btn" onclick="insertEmoji('${e}')">${e}</button>`).join('');}
+function toggleEmojiPicker(){document.getElementById('emoji-picker').classList.toggle('open');}
+function insertEmoji(e){const inp=document.getElementById('chat-inp');inp.value+=e;inp.focus();document.getElementById('emoji-picker').classList.remove('open');}
+function toggleChat(){chatOpen=!chatOpen;const panel=document.getElementById('chat-panel'),fab=document.getElementById('chat-fab');if(chatOpen){panel.classList.add('open');fab.textContent='✕';document.getElementById('chat-fab').appendChild(document.getElementById('chat-unread'));unreadCount=0;updateUnreadBadge();scrollChatToBottom();}else{panel.classList.remove('open');fab.innerHTML='💬<div id="chat-unread" class="'+(unreadCount>0?'show':'')+'">'+(unreadCount||'0')+'</div>';}}
+function updateUnreadBadge(){const badge=document.getElementById('chat-unread');if(!badge)return;if(!chatOpen&&unreadCount>0){badge.textContent=unreadCount>9?'9+':unreadCount;badge.classList.add('show');}else{badge.classList.remove('show');}}
+function scrollChatToBottom(){const el=document.getElementById('chat-msgs');if(el)el.scrollTop=el.scrollHeight;}
+function fmtTime(ts){const d=new Date(ts);let h=d.getHours(),m=d.getMinutes(),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap;}
+function startChatListener(){if(!roomId)return;chatRef=db.ref(`rooms/${roomId}/chatMessages`).limitToLast(50);chatRef.on('value',snap=>{const msgs=snap.val(),el=document.getElementById('chat-msgs');if(!el)return;const atBottom=el.scrollHeight-el.scrollTop-el.clientHeight<40;if(!msgs){el.innerHTML='<div style="text-align:center;color:var(--text4);font-size:.75rem;margin-top:1rem;">No messages yet. Say hi! 👋</div>';return;}el.innerHTML=Object.values(msgs).sort((a,b)=>a.timestamp-b.timestamp).map(m=>{const mine=m.senderId===myId,botSent=m.isBot;return`<div class="chat-msg${mine?' mine':botSent?' bot-msg':''}"><div><span class="cm-name">${m.senderName}${mine?' (you)':''}</span><span class="cm-time">${fmtTime(m.timestamp)}</span></div><div class="cm-text">${escHtml(m.text)}</div></div>`;}).join('');if(atBottom||chatOpen)scrollChatToBottom();if(!chatOpen){unreadCount++;updateUnreadBadge();}});db.ref(`rooms/${roomId}/typing`).on('value',snap=>{const typers=snap.val()||{};const names=Object.entries(typers).filter(([pid,v])=>pid!==myId&&v&&(Date.now()-v<5000)).map(([pid])=>{const p=gameSnap&&gameSnap.players&&gameSnap.players[pid];return p?p.name:'?';});const el=document.getElementById('typing-indicator');if(el)el.textContent=names.length?names.join(', ')+(names.length===1?' is ':' are ')+'typing…':'';});}
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+async function sendChatMsg(){const inp=document.getElementById('chat-inp'),text=(inp.value||'').trim();if(!text||!roomId)return;inp.value='';document.getElementById('emoji-picker').classList.remove('open');const msgRef=db.ref(`rooms/${roomId}/chatMessages`).push();await msgRef.set({senderId:myId,senderName:myName,text,timestamp:Date.now()});db.ref(`rooms/${roomId}/typing/${myId}`).remove();clearTimeout(typingTimeout);}
+function onChatTyping(){const now=Date.now();if(now-_lastTypingSet>3000){_lastTypingSet=now;db.ref(`rooms/${roomId}/typing/${myId}`).set(now);}clearTimeout(typingTimeout);typingTimeout=setTimeout(()=>{db.ref(`rooms/${roomId}/typing/${myId}`).remove();},4000);}
+
+// ─── BOT CHAT MESSAGES (random quips) ───
+const BOT_CHAT_LINES=[
+  ["Let's see what you've got! 🃏","Good luck everyone! 🎯","May the cards be with you! ✨"],
+  ["Nice move!","Hmm, interesting...","I see what you're doing 👀"],
+  ["So close! 😅","My cards are terrible 😭","One more round! 💪"],
+  ["GG!","Well played! 🏆","That was a good game!"],
+  ["🔥 SHOW! Watch this!","Empty hand!! 😎"],
+];
+function botSendChat(botPlayer,lineSet){
+  if(!roomId)return;
+  const lines=BOT_CHAT_LINES[lineSet]||BOT_CHAT_LINES[1];
+  const text=lines[Math.floor(Math.random()*lines.length)];
+  const msgRef=db.ref(`rooms/${roomId}/chatMessages`).push();
+  msgRef.set({senderId:botPlayer.id,senderName:botPlayer.name,text,timestamp:Date.now(),isBot:true});
+}
+
+// ─── CARD HELPERS ───
+const SUITS=['♠','♥','♦','♣'],VALS=['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+function cardScore(c){if(!c||c.isJoker)return 0;if(c.value==='A')return 1;if(['J','Q','K'].includes(c.value))return 10;return parseInt(c.value);}
+function handTotal(cards){return(cards||[]).reduce((s,c)=>s+cardScore(c),0);}
+function isRed(suit){return suit==='♥'||suit==='♦';}
+function cryptoRandom(min,max){const range=max-min+1,buf=new Uint32Array(1);const limit=Math.floor(0x100000000/range)*range;let rand;do{crypto.getRandomValues(buf);rand=buf[0];}while(rand>=limit);return min+(rand%range);}
+function shuffleDeck(cards){const deck=[...cards];for(let i=deck.length-1;i>0;i--){const j=cryptoRandom(0,i);[deck[i],deck[j]]=[deck[j],deck[i]];}return deck;}
+function validateDeck(deck,label){const ids=new Set();let hasDup=false;for(const c of deck){if(ids.has(c.id)){hasDup=true;}ids.add(c.id);}if(!hasDup)console.log(`[DECK] OK (${label}):${ids.size}`);else console.warn(`[DECK] FAIL (${label})`);return!hasDup;}
+function preventHeavyRepeats(deck){if(deck.length<6)return deck;const r=[...deck];let cv=null,cc=0;for(let i=0;i<Math.min(r.length,20);i++){const v=r[i].value;if(v===cv){cc++;if(cc>=3){const si=Math.min(i+1+Math.floor((r.length-i-1)*0.3),r.length-1);if(si>i&&r[si].value!==v){[r[i],r[si]]=[r[si],r[i]];cv=r[i].value;cc=1;}}}else{cv=v;cc=1;}}return r;}
+function buildDeck(){let deck=[],id=0;for(let copy=0;copy<2;copy++)for(let s of SUITS)for(let v of VALS)deck.push({id:id++,value:v,suit:s,isPrinted:false,isJoker:false});for(let i=0;i<4;i++)deck.push({id:id++,value:'PJ',suit:'',isPrinted:true,isJoker:true});return deck;}
+function applyJokers(deck,jokerVal){return deck.map(c=>({...c,isJoker:c.isPrinted||c.value===jokerVal}));}
+
+// ─── UI HELPERS ───
+function showScreen(id){document.querySelectorAll('.screen,.winner-screen').forEach(el=>el.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');}
 let toastTimer;
-function toast(msg,dur=2800) {
-  const el=document.getElementById('toast');
-  el.textContent=msg; el.classList.add('visible');
-  clearTimeout(toastTimer);
-  toastTimer=setTimeout(()=>el.classList.remove('visible'),dur);
-}
+function toast(msg,dur=2800){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('visible'),dur);}
+function openModal(html){document.getElementById('modal-box').innerHTML=html;document.getElementById('modal-bg').classList.add('show');}
+function closeModal(){document.getElementById('modal-bg').classList.remove('show');}
 
-function openModal(html)  {document.getElementById('modal-box').innerHTML=html;document.getElementById('modal-bg').classList.add('show');}
-function closeModal()     {document.getElementById('modal-bg').classList.remove('show');}
-
-// ───────────────────────────────────────
+// ════════════════════════════════════════
 // LOBBY FLOW
-// ───────────────────────────────────────
-function goToOptions() {
+// ════════════════════════════════════════
+function goToOptions(){
   myName=document.getElementById('inp-name').value.trim();
   if(!myName){toast('Please enter your name');return;}
   renderOptionsStep();
 }
 
-function renderOptionsStep() {
+function renderOptionsStep(){
   document.getElementById('lobby-card').innerHTML=`
-    <h2>Join or Create a Room</h2>
-    <button class="btn btn-gold" onclick="createRoom()">➕ Create New Room</button>
-    <div class="divider">— or join existing —</div>
+    <h2>How do you want to play?</h2>
+    <button class="btn btn-gold" onclick="showCreateOptions()">➕ Create Room (Multiplayer)</button>
+    <button class="btn btn-blue" onclick="showBotSetup()">🤖 Play vs Computer</button>
+    <div class="divider">— or join a room —</div>
     <div class="form-group">
       <label>Room Code</label>
       <input type="text" id="inp-join" placeholder="e.g. AB3X9F" maxlength="6"
              style="text-align:center;letter-spacing:.2em;font-size:1.3rem;text-transform:uppercase;">
     </div>
-    <button class="btn btn-ghost" onclick="joinRoom()">Join Room</button>
+    <button class="btn btn-ghost" onclick="joinRoom()">Join Existing Room</button>
     <div id="lobby-msg"></div>
   `;
 }
 
-function genCode() { return Math.random().toString(36).substr(2,6).toUpperCase(); }
+function showCreateOptions(){
+  document.getElementById('lobby-card').innerHTML=`
+    <h2>➕ Create a Room</h2>
+    <p style="color:var(--text3);font-size:.85rem;margin-bottom:1.2rem;">Share the room code with friends to let them join.</p>
+    <button class="btn btn-gold" onclick="createRoom(false)">Create Room (Human Players Only)</button>
+    <div class="divider">— or mix players —</div>
+    <div class="bot-setup-panel">
+      <h3>🤖 Add Computer Players</h3>
+      <div class="bot-count-row">
+        <label>Number of Bots</label>
+        <div class="bot-stepper">
+          <button class="step-btn" onclick="changeBotCount(-1)">−</button>
+          <span class="step-val" id="bot-count-val">1</span>
+          <button class="step-btn" onclick="changeBotCount(1)">+</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bot Difficulty</label>
+        <div class="diff-row">
+          <button class="diff-btn ${botDifficulty==='easy'?'active':''}" onclick="setDiff('easy')">😴 Easy</button>
+          <button class="diff-btn ${botDifficulty==='medium'?'active':''}" onclick="setDiff('medium')">🧠 Medium</button>
+          <button class="diff-btn ${botDifficulty==='hard'?'active':''}" onclick="setDiff('hard')">🔥 Hard</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-green" style="margin-top:1rem;" onclick="createRoom(true)">Create Room with Bots</button>
+    <button class="btn btn-ghost" onclick="renderOptionsStep()">← Back</button>
+  `;
+}
 
-async function createRoom() {
+function showBotSetup(){
+  document.getElementById('lobby-card').innerHTML=`
+    <h2>🤖 Play vs Computer</h2>
+    <p style="color:var(--text3);font-size:.85rem;margin-bottom:1.2rem;">Play a private game against AI opponents — no friends needed!</p>
+    <div class="bot-setup-panel">
+      <h3>🤖 Configure Computer Players</h3>
+      <div class="bot-count-row">
+        <label>Number of Bots (1–9)</label>
+        <div class="bot-stepper">
+          <button class="step-btn" onclick="changeBotCount(-1)">−</button>
+          <span class="step-val" id="bot-count-val">${botCount}</span>
+          <button class="step-btn" onclick="changeBotCount(1)">+</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Difficulty Level</label>
+        <div class="diff-row">
+          <button class="diff-btn ${botDifficulty==='easy'?'active':''}" onclick="setDiff('easy')">😴 Easy</button>
+          <button class="diff-btn ${botDifficulty==='medium'?'active':''}" onclick="setDiff('medium')">🧠 Medium</button>
+          <button class="diff-btn ${botDifficulty==='hard'?'active':''}" onclick="setDiff('hard')">🔥 Hard</button>
+        </div>
+      </div>
+      <div style="font-size:.75rem;color:var(--text3);margin-top:.5rem;line-height:1.5;">
+        😴 Easy: slow, makes mistakes &nbsp;|&nbsp; 🧠 Medium: balanced &nbsp;|&nbsp; 🔥 Hard: fast & strategic
+      </div>
+    </div>
+    <button class="btn btn-blue" style="margin-top:1rem;" onclick="startBotGame()">🎮 Start Game vs ${botCount} Bot${botCount>1?'s':''}</button>
+    <button class="btn btn-ghost" onclick="renderOptionsStep()">← Back</button>
+  `;
+}
+
+function changeBotCount(delta){
+  botCount=Math.max(1,Math.min(9,botCount+delta));
+  const el=document.getElementById('bot-count-val');
+  if(el)el.textContent=botCount;
+  // Update start button text
+  const startBtn=document.querySelector('.btn-blue');
+  if(startBtn&&startBtn.textContent.includes('Start Game'))
+    startBtn.textContent=`🎮 Start Game vs ${botCount} Bot${botCount>1?'s':''}`;
+}
+
+function setDiff(d){
+  botDifficulty=d;
+  document.querySelectorAll('.diff-btn').forEach(b=>{
+    b.classList.toggle('active',b.textContent.toLowerCase().includes(d));
+  });
+}
+
+function genCode(){return Math.random().toString(36).substr(2,6).toUpperCase();}
+
+async function createRoom(withBots=false){
   roomId=genCode();
-  const room={id:roomId,hostId:myId,status:'waiting',round:0,currentStarterIndex:0,createdAt:Date.now(),
-    players:{[myId]:{id:myId,name:myName,score:0,eliminated:false}}};
+  const players={[myId]:{id:myId,name:myName,score:0,eliminated:false}};
+  if(withBots){
+    for(let i=0;i<botCount;i++){
+      const bot=createBotPlayer(i,botDifficulty);
+      players[bot.id]=bot;
+    }
+  }
+  const room={id:roomId,hostId:myId,status:'waiting',round:0,currentStarterIndex:0,
+    createdAt:Date.now(),botDifficulty,hasBots:withBots||false,players};
   await db.ref('rooms/'+roomId).set(room);
   showWaitingRoom(true);
 }
 
-async function joinRoom() {
+async function startBotGame(){
+  // Solo game — create room with bots and start immediately
+  roomId=genCode();
+  const players={[myId]:{id:myId,name:myName,score:0,eliminated:false}};
+  for(let i=0;i<botCount;i++){
+    const bot=createBotPlayer(i,botDifficulty);
+    players[bot.id]=bot;
+  }
+  const room={id:roomId,hostId:myId,status:'waiting',round:0,currentStarterIndex:0,
+    createdAt:Date.now(),botDifficulty,hasBots:true,
+    players};
+  await db.ref('rooms/'+roomId).set(room);
+  // Connect self
+  await db.ref(`rooms/${roomId}/players/${myId}/connected`).set(true);
+  db.ref(`rooms/${roomId}/players/${myId}/connected`).onDisconnect().set(false);
+  // Auto-start immediately
+  const allPlayers=Object.values(players);
+  dealRound(room,allPlayers,1,0);
+  enterGameScreen({...room,status:'playing'});
+  
+  // Bot greeting chat
+  setTimeout(()=>{
+    const bots=allPlayers.filter(p=>isBot(p.id));
+    if(bots.length)botSendChat(bots[0],0);
+  },1500);
+}
+
+async function joinRoom(){
   const code=(document.getElementById('inp-join').value||'').trim().toUpperCase();
   if(code.length<4){toast('Enter at least 4 characters');return;}
   const snap=await db.ref('rooms/'+code).get();
@@ -1126,7 +967,7 @@ async function joinRoom() {
   showWaitingRoom(false);
 }
 
-function showWaitingRoom(isHost) {
+function showWaitingRoom(isHost){
   document.getElementById('lobby-card').innerHTML=`
     <h2>${isHost?'✅ Room Created!':'✅ Joined Room!'}</h2>
     <div class="room-code-box">
@@ -1138,104 +979,82 @@ function showWaitingRoom(isHost) {
     <div id="wroom-btn-area" style="margin-top:1rem;"></div>
     <div id="wroom-msg" class="info-box" style="margin-top:.8rem;">Waiting for players to join…</div>
   `;
-
   db.ref(`rooms/${roomId}/players/${myId}/connected`).set(true);
   db.ref(`rooms/${roomId}/players/${myId}/connected`).onDisconnect().set(false);
-
-  // Show chat FAB in lobby too
   document.getElementById('chat-fab').classList.add('visible');
   initEmojiPicker();
   startChatListener();
 
-  db.ref('rooms/'+roomId).on('value', snap=>{
-    const room=snap.val(); if(!room) return;
+  db.ref('rooms/'+roomId).on('value',snap=>{
+    const room=snap.val();if(!room)return;
     gameSnap=room;
     const players=Object.values(room.players||{});
     const pCount=players.length;
-
     const pListEl=document.getElementById('wroom-players');
-    if(pListEl) pListEl.innerHTML=players.map(p=>`
+    if(pListEl)pListEl.innerHTML=players.map(p=>`
       <div class="player-item">
-        <div class="dot ${p.connected===false?'offline':''}"></div>
+        <div class="dot ${isBot(p.id)?'bot':p.connected===false?'offline':''}"></div>
         <span>${p.name}</span>
         ${p.id===room.hostId?'<span class="badge">HOST</span>':''}
         ${p.id===myId?'<span class="badge me">YOU</span>':''}
+        ${isBot(p.id)?`<span class="badge bot">🤖 BOT</span>`:''}
       </div>`).join('');
-
     const btnEl=document.getElementById('wroom-btn-area');
-    if(btnEl&&isHost) {
+    if(btnEl&&isHost){
       btnEl.innerHTML=pCount>=2
         ?`<button class="btn btn-green" onclick="hostStartGame()">▶ Start Game (${pCount} players)</button>`
         :`<div class="info-box">Need at least 2 players to start</div>`;
     }
-
     if(room.status==='playing'){db.ref('rooms/'+roomId).off('value');enterGameScreen(room);}
     if(room.status==='finished'){db.ref('rooms/'+roomId).off('value');showFinalWinner(room);}
   });
 }
 
-function copyCode() {
-  navigator.clipboard.writeText(roomId)
-    .then(()=>toast('Room code copied!'))
-    .catch(()=>toast('Code: '+roomId));
-}
+function copyCode(){navigator.clipboard.writeText(roomId).then(()=>toast('Room code copied!')).catch(()=>toast('Code: '+roomId));}
 
-// ───────────────────────────────────────
-// GAME SETUP
-// ───────────────────────────────────────
-async function hostStartGame() {
+// ─── GAME SETUP ───
+async function hostStartGame(){
   const snap=await db.ref('rooms/'+roomId).get();
-  const room=snap.val(); if(!room) return;
+  const room=snap.val();if(!room)return;
   const players=Object.values(room.players||{});
   if(players.length<2){toast('Need at least 2 players');return;}
   dealRound(room,players,1,0);
 }
 
-function dealRound(oldRoom,playersList,roundNum,starterIndex) {
+function dealRound(oldRoom,playersList,roundNum,starterIndex){
   const rawDeck=buildDeck();
   let deck=shuffleDeck(rawDeck);
-
   let jokerCard=null,jokerIdx=-1;
   for(let i=deck.length-1;i>=0;i--){if(!deck[i].isPrinted){jokerCard=deck[i];jokerIdx=i;break;}}
-
   const deckWithoutJoker=[...deck.slice(0,jokerIdx),...deck.slice(jokerIdx+1)];
   let deckApplied=applyJokers(deckWithoutJoker,jokerCard.value);
   let deckShuffled=shuffleDeck([...deckApplied]);
   deckShuffled=preventHeavyRepeats(deckShuffled);
   validateDeck(deckShuffled,'pre-deal');
-
   const active=playersList.filter(p=>!p.eliminated&&!p.left);
-  if(!active.length) return;
+  if(!active.length)return;
   const normStarter=starterIndex%active.length;
-
   const hands={};
   for(let p of active){
     hands[p.id]=[];
-    for(let i=0;i<5;i++) hands[p.id].push(deckShuffled.shift());
-    // FEATURE 1: Sort each player's hand immediately after dealing
+    for(let i=0;i<5;i++)hands[p.id].push(deckShuffled.shift());
     hands[p.id]=sortHand(hands[p.id]);
   }
-
   validateDeck(deckShuffled,'post-deal');
-
   const update={
     status:'playing',round:roundNum,currentStarterIndex:normStarter,
-    jokerCard,jokerValue:jokerCard.value,
-    deck:deckShuffled,discardPile:[],
-    pendingDroppedCards:null,lastDroppedValue:null,
-    pendingShowPlayerId:null,hands,
-    turnOrder:active.map(p=>p.id),
-    currentTurnId:active[normStarter].id,
+    jokerCard,jokerValue:jokerCard.value,deck:deckShuffled,discardPile:[],
+    pendingDroppedCards:null,lastDroppedValue:null,pendingShowPlayerId:null,hands,
+    turnOrder:active.map(p=>p.id),currentTurnId:active[normStarter].id,
     phase:'drop',turnStartTime:Date.now(),
-    roundScores:null,roundWinnerId:null,roundReason:null,penaltyApplied:null
+    roundScores:null,roundWinnerId:null,roundReason:null,penaltyApplied:null,
+    nextRoundStarted:false
   };
   db.ref('rooms/'+roomId).update(update);
 }
 
-// ───────────────────────────────────────
-// GAME SCREEN
-// ───────────────────────────────────────
-function enterGameScreen(room) {
+// ─── GAME SCREEN ───
+function enterGameScreen(room){
   showScreen('game');
   document.getElementById('hdr-room').textContent=roomId;
   document.getElementById('hdr-me').textContent=myName;
@@ -1243,79 +1062,70 @@ function enterGameScreen(room) {
   const mb=document.getElementById('mute-btn');if(mb)mb.classList.add('visible');
   initEmojiPicker();
   gameSnap=room;
-
   db.ref(`rooms/${roomId}/players/${myId}/connected`).set(true);
   db.ref(`rooms/${roomId}/players/${myId}/connected`).onDisconnect().set(false);
-
-  // Start chat listener only if not already started
-  if(!chatRef) startChatListener();
-
+  if(!chatRef)startChatListener();
   roomRef=db.ref('rooms/'+roomId);
-  roomRef.on('value', snap=>{
-    const r=snap.val(); if(!r) return;
+  roomRef.on('value',snap=>{
+    const r=snap.val();if(!r)return;
     gameSnap=r;
     if(r.status==='playing'){
       resultShown=false;
-      clearInterval(_anrTimer); _anrTriggered=false;
-      // Hide transition overlay if it's still showing
+      clearInterval(_anrTimer);_anrTriggered=false;
       const ov=document.getElementById('round-transition-overlay');
-      if(ov) ov.classList.remove('show');
-      if(document.getElementById('modal-bg').classList.contains('show')) closeModal();
+      if(ov)ov.classList.remove('show');
+      if(document.getElementById('modal-bg').classList.contains('show'))closeModal();
       renderGame(r);
-    } else if(r.status==='round_end'){
-      if(!resultShown) {
-        showRoundResult(r);
-      } else if(r.nextRoundAt) {
-        // Already showing result — sync countdown to Firebase time (handles page reload / late join)
-        const nowMs = Date.now();
-        if(r.nextRoundAt > nowMs && !_anrTriggered) {
-          startAutoNextCountdown(r.nextRoundAt);
-        } else if(r.nextRoundAt <= nowMs && !_anrTriggered) {
-          _anrTriggered = true;
-          attemptAutoNextRound();
-        }
+      // Run bot turn if needed
+      checkAndRunBotTurn(r);
+    }else if(r.status==='round_end'){
+      if(!resultShown){showRoundResult(r);}
+      else if(r.nextRoundAt){
+        const nowMs=Date.now();
+        if(r.nextRoundAt>nowMs&&!_anrTriggered){startAutoNextCountdown(r.nextRoundAt);}
+        else if(r.nextRoundAt<=nowMs&&!_anrTriggered){_anrTriggered=true;attemptAutoNextRound();}
       }
-    } else if(r.status==='finished'){
-      roomRef.off('value');showFinalWinner(r);
-    }
+    }else if(r.status==='finished'){roomRef.off('value');showFinalWinner(r);}
   });
-
   clearInterval(timerInt);
   timerInt=setInterval(tickTimerEnhanced,300);
 }
 
 const TURN_SECONDS=30;
 
-// ───────────────────────────────────────
-// RENDER
-// ───────────────────────────────────────
-function renderGame(r) {
+// ─── RENDER ───
+function renderGame(r){
   document.getElementById('hdr-round').textContent='Round '+r.round;
   const strip=document.getElementById('players-strip');
   const players=Object.values(r.players||{});
   strip.innerHTML=players.map(p=>{
-    const isMe=p.id===myId, isActive=p.id===r.currentTurnId, isPendShow=p.id===r.pendingShowPlayerId;
+    const isMe=p.id===myId,isActive=p.id===r.currentTurnId,isPendShow=p.id===r.pendingShowPlayerId;
+    const isBotP=isBot(p.id);
+    const isThinking=isBotP&&isActive&&!p.eliminated;
     const hand=(r.hands&&r.hands[p.id])||[];
-    const cls=['player-chip',isMe?'my-chip':'',isActive?'active-chip':'',isPendShow?'pending-show-chip':'',p.eliminated?'elim-chip':''].filter(Boolean).join(' ');
-    return `<div class="${cls}" data-pid="${p.id}">
+    const cls=['player-chip',
+      isMe?'my-chip':'',
+      isBotP?'bot-chip-border':'',
+      isActive?(isBotP?'active-chip bot-active':'active-chip'):'',
+      isPendShow?'pending-show-chip':'',
+      p.eliminated?'elim-chip':''
+    ].filter(Boolean).join(' ');
+    return`<div class="${cls}" data-pid="${p.id}">
       <div class="chip-name">${p.name}${isMe?' 👤':''}</div>
       <div class="chip-score">${p.score}</div>
       <div class="chip-sub">cumulative pts</div>
-      ${getStatusBadge(p, r)}
+      ${getStatusBadge(p,r)}
       <div class="chip-cards">${p.eliminated?'❌ Out':isPendShow?'🎯 Ready to SHOW':hand.length+' cards'}</div>
+      ${isThinking?'<div class="bot-thinking"><span></span><span></span><span></span></div>':''}
       ${isActive?`<div class="timer-bar"><div class="timer-fill"></div></div>`:''}
     </div>`;
   }).join('');
 
   const jc=r.jokerCard;
-  if(jc){
-    document.getElementById('joker-val').textContent=jc.isPrinted?'Printed Joker':(jc.value+' '+jc.suit);
-    document.getElementById('joker-note').textContent=jc.isPrinted?'Printed joker selected':'All '+jc.value+'s are jokers (score: 0)';
-  }
-
+  if(jc){document.getElementById('joker-val').textContent=jc.isPrinted?'Printed Joker':(jc.value+' '+jc.suit);document.getElementById('joker-note').textContent=jc.isPrinted?'Printed joker selected':'All '+jc.value+'s are jokers (score: 0)';}
   document.getElementById('deck-cnt').textContent=(r.deck||[]).length;
 
-  const dp=r.discardPile||[], top=dp.length?dp[dp.length-1]:null;
+  const dp=r.discardPile||[],top=dp.length?dp[dp.length-1]:null;
   const pendingRaw=r.pendingDroppedCards;
   const pending=pendingRaw?(Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw)):[];
   let discardHTML='';
@@ -1323,15 +1133,11 @@ function renderGame(r) {
     discardHTML=`<div style="position:relative;width:56px;">`;
     pending.forEach((c,i)=>{discardHTML+=`<div style="position:${i===0?'relative':'absolute'};top:${i*4}px;left:${i*2}px;z-index:${i+1};">${cardHTML(c,false,true)}</div>`;});
     discardHTML+=`</div>`;
-    if(top) discardHTML+=`<div style="margin-top:.4rem;font-size:.6rem;color:var(--text3);text-align:center;">↑ your drop &nbsp;|&nbsp; pick old card ↓</div><div onclick="pickDiscard()" style="cursor:pointer;margin-top:.3rem;">${cardHTML(top,false,true)}</div>`;
-  } else if(top){
-    discardHTML=cardHTML(top,false,true);
-  } else {
-    discardHTML=`<div class="card empty-slot" style="display:flex;align-items:center;justify-content:center;"><span style="font-size:.6rem;color:var(--text4);text-align:center;line-height:1.3;">Empty<br>Discard</span></div>`;
-  }
+    if(top)discardHTML+=`<div style="margin-top:.4rem;font-size:.6rem;color:var(--text3);text-align:center;">↑ your drop &nbsp;|&nbsp; pick old card ↓</div><div onclick="pickDiscard()" style="cursor:pointer;margin-top:.3rem;">${cardHTML(top,false,true)}</div>`;
+  }else if(top){discardHTML=cardHTML(top,false,true);}
+  else{discardHTML=`<div class="card empty-slot" style="display:flex;align-items:center;justify-content:center;"><span style="font-size:.6rem;color:var(--text4);text-align:center;line-height:1.3;">Empty<br>Discard</span></div>`;}
   document.getElementById('discard-area').innerHTML=discardHTML;
 
-  // FEATURE 1: Always display sorted hand
   const rawHand=(r.hands&&r.hands[myId])||[];
   const myHand=sortHand(rawHand);
   const score=handTotal(myHand);
@@ -1344,14 +1150,12 @@ function renderGame(r) {
   const cardsRowEl=document.getElementById('my-cards-row');
   if(isPendShow&&myHand.length===0){
     cardsRowEl.innerHTML=`<div class="empty-hand-waiting">🎯 Your hand is empty — press SHOW on your next turn!</div>`;
-  } else {
-    // Map selected indices from raw hand to sorted hand display indices
+  }else{
     const sortedIds=new Set(selected.map(i=>rawHand[i]?.id));
     cardsRowEl.innerHTML=myHand.map((c,si)=>{
       const sel=sortedIds.has(c.id);
-      // Find original index in rawHand for toggle
       const origIdx=rawHand.findIndex(rc=>rc.id===c.id);
-      return `<div onclick="${isMyTurn&&r.phase==='drop'&&!isPendShow?'toggleCard('+origIdx+')':''}"
+      return`<div onclick="${isMyTurn&&r.phase==='drop'&&!isPendShow?'toggleCard('+origIdx+')':''}"
         style="cursor:${isMyTurn&&r.phase==='drop'&&!isPendShow?'pointer':'default'}">
         ${cardHTML(c,sel,false)}
       </div>`;
@@ -1363,32 +1167,38 @@ function renderGame(r) {
   handlePickPhaseUX(r);
 }
 
-function cardHTML(c,sel,isTop) {
-  if(!c) return '';
-  const selCls=sel?' selected-card':'', topCls=isTop?' discard-card':'';
-  if(c.isPrinted) return `<div class="card joker-glow${selCls}${topCls}">🃏<br>JOKER</div>`;
-  if(c.isJoker) return `<div class="card joker-glow${selCls}${topCls}"><div class="card-val">${c.value}</div><div class="card-suit">${c.suit}</div></div>`;
+function cardHTML(c,sel,isTop){
+  if(!c)return'';
+  const selCls=sel?' selected-card':'',topCls=isTop?' discard-card':'';
+  if(c.isPrinted)return`<div class="card joker-glow${selCls}${topCls}">🃏<br>JOKER</div>`;
+  if(c.isJoker)return`<div class="card joker-glow${selCls}${topCls}"><div class="card-val">${c.value}</div><div class="card-suit">${c.suit}</div></div>`;
   const redCls=isRed(c.suit)?' red-card':'';
-  return `<div class="card${redCls}${selCls}${topCls}"><div class="card-val">${c.value}</div><div class="card-suit">${c.suit}</div></div>`;
+  return`<div class="card${redCls}${selCls}${topCls}"><div class="card-val">${c.value}</div><div class="card-suit">${c.suit}</div></div>`;
 }
 
-function renderActions(r,myHand,score) {
+function renderActions(r,myHand,score){
   const bar=document.getElementById('action-bar');
-  const isMyTurn=r.currentTurnId===myId, phase=r.phase||'drop', isPendShow=r.pendingShowPlayerId===myId;
+  const isMyTurn=r.currentTurnId===myId,phase=r.phase||'drop',isPendShow=r.pendingShowPlayerId===myId;
   const leaveBtn=`<button class="act-btn" onclick="leaveGame()" style="margin-left:auto;background:rgba(226,75,74,.15);color:var(--red2);border:1px solid rgba(226,75,74,.28);font-size:.75rem;padding:.4rem .8rem;">🚪 Leave</button>`;
+  const currentPlayer=r.players?.[r.currentTurnId];
+  const isBotTurn=currentPlayer&&isBot(r.currentTurnId);
 
+  if(isBotTurn&&!isPendShow){
+    const diff=currentPlayer.difficulty||'medium';
+    const diffIcon={easy:'😴',medium:'🧠',hard:'🔥'}[diff]||'🤖';
+    bar.innerHTML=`<div class="bot-turn-msg"><div class="bot-thinking"><span></span><span></span><span></span></div>${currentPlayer.name} is thinking… ${diffIcon}</div>${leaveBtn}`;
+    return;
+  }
   if(isPendShow&&myHand.length===0){
-    if(isMyTurn){bar.innerHTML=`<button class="act-btn act-show-pending" onclick="doPendingShow()">🎯 SHOW! (0 pts — You win!)</button><span class="turn-msg">Waiting to declare SHOW</span>${leaveBtn}`;}
+    if(isMyTurn){bar.innerHTML=`<button class="act-btn act-show-pending" onclick="doPendingShow()">🎯 SHOW! (0 pts — You win!)</button><span class="turn-msg">Declare SHOW!</span>${leaveBtn}`;}
     else{const who=Object.values(r.players||{}).find(p=>p.id===r.currentTurnId);bar.innerHTML=`<span class="wait-msg">⏳ Waiting for ${who?who.name+"'s":'other'} turn…</span>${leaveBtn}`;}
     return;
   }
-
   if(!isMyTurn){
-    if(r.pendingShowPlayerId){const sp=Object.values(r.players||{}).find(p=>p.id===r.pendingShowPlayerId);bar.innerHTML=`<span class="wait-msg">⏳ ${sp?sp.name+' can SHOW':''} — ${Object.values(r.players||{}).find(p=>p.id===r.currentTurnId)?.name||''}'s turn now…</span>${leaveBtn}`;}
-    else{const who=Object.values(r.players||{}).find(p=>p.id===r.currentTurnId);bar.innerHTML=`<span class="wait-msg">⏳ ${who?who.name+"'s":''} turn…</span>${leaveBtn}`;}
+    const who=Object.values(r.players||{}).find(p=>p.id===r.currentTurnId);
+    bar.innerHTML=`<span class="wait-msg">⏳ ${who?who.name+"'s":''} turn…</span>${leaveBtn}`;
     return;
   }
-
   if(phase==='pick'){bar.innerHTML=`<span class="turn-msg">✨ Pick a card from Deck or Discard Pile</span>${leaveBtn}`;return;}
 
   const n=selected.length;
@@ -1398,44 +1208,36 @@ function renderActions(r,myHand,score) {
   const lastVal=r.lastDroppedValue||null;
   const droppedVal=n>=1&&rawHand[selected[0]]?rawHand[selected[0]].value:null;
   const matchesLast=lastVal&&droppedVal&&droppedVal===lastVal;
-
   let dropValid=false,noPickAfter=false,dropLabel='';
   if(n===1&&allSameValue){dropValid=true;noPickAfter=!!matchesLast;dropLabel='Drop 1 Card';}
   else if(n===2&&allSameValue){dropValid=true;noPickAfter=!!matchesLast;dropLabel='Drop Pair';}
   else if(n===3&&allSameValue){dropValid=true;noPickAfter=true;dropLabel='Drop Triple';}
   else if(n===4&&allSameValue){dropValid=true;noPickAfter=true;dropLabel='Drop Quad';}
-
   let hint='';
-  if(!dropValid&&n>0) hint=`<span style="font-size:.72rem;color:var(--red2);">All selected cards must be the same value</span>`;
-  else if(noPickAfter&&dropValid) hint=`<span style="font-size:.72rem;color:var(--green);">✓ Matches ${lastVal} — no pick needed!</span>`;
-  else if(dropValid&&n>0) hint=`<span style="font-size:.72rem;color:var(--text3);">Must pick a card after dropping</span>`;
-  else if(lastVal) hint=`<span style="font-size:.72rem;color:var(--text3);">Last drop was <b style="color:var(--gold)">${lastVal}</b> — match it to skip pick</span>`;
+  if(!dropValid&&n>0)hint=`<span style="font-size:.72rem;color:var(--red2);">All selected cards must be the same value</span>`;
+  else if(noPickAfter&&dropValid)hint=`<span style="font-size:.72rem;color:var(--green);">✓ Matches ${lastVal} — no pick needed!</span>`;
+  else if(dropValid&&n>0)hint=`<span style="font-size:.72rem;color:var(--text3);">Must pick a card after dropping</span>`;
+  else if(lastVal)hint=`<span style="font-size:.72rem;color:var(--text3);">Last drop was <b style="color:var(--gold)">${lastVal}</b> — match it to skip pick</span>`;
   else hint=`<span style="font-size:.72rem;color:var(--text3);">Select 1–4 cards of the same value to drop</span>`;
-
   bar.innerHTML=`
     <button class="act-btn act-drop" onclick="doDropCards()" ${!dropValid?'disabled':''}>${dropLabel||'Drop Card(s)'}</button>
     ${canShow?`<button class="act-btn act-show" onclick="doShow()">🎯 SHOW! (${score} pts)</button>`:''}
     ${hint}${leaveBtn}`;
 }
 
-// ───────────────────────────────────────
-// CARD SELECTION
-// ───────────────────────────────────────
-function toggleCard(idx) {
-  if(!gameSnap||gameSnap.currentTurnId!==myId||gameSnap.phase!=='drop') return;
-  if(gameSnap.pendingShowPlayerId===myId) return;
-  if(selected.includes(idx)) selected=selected.filter(i=>i!==idx);
-  else if(selected.length<4) selected=[...selected,idx];
+// ─── CARD SELECTION ───
+function toggleCard(idx){
+  if(!gameSnap||gameSnap.currentTurnId!==myId||gameSnap.phase!=='drop')return;
+  if(gameSnap.pendingShowPlayerId===myId)return;
+  if(selected.includes(idx))selected=selected.filter(i=>i!==idx);
+  else if(selected.length<4)selected=[...selected,idx];
   else toast('You can select at most 4 cards at once');
   renderGame(gameSnap);
 }
 
-// ───────────────────────────────────────
-// PICK LOGIC
-// ───────────────────────────────────────
+// ─── PICK LOGIC ───
 let _isPicking=false;
-
-async function performPickFromDeck(pickedCard) {
+async function performPickFromDeck(pickedCard){
   const snap=await db.ref('rooms/'+roomId).get();
   const fresh=snap.val();
   const pendingRaw=fresh.pendingDroppedCards||[];
@@ -1444,24 +1246,19 @@ async function performPickFromDeck(pickedCard) {
   const pendingIds=new Set(pending.map(c=>c.id));
   currentHand=currentHand.filter(c=>!pendingIds.has(c.id));
   currentHand.push(pickedCard);
-  // FEATURE 1: Sort after deck pick
   currentHand=sortHand(currentHand);
   const newDiscard=[...(fresh.discardPile||[]),...pending];
-  await db.ref('rooms/'+roomId).update({
-    [`hands/${myId}`]:currentHand,discardPile:newDiscard,pendingDroppedCards:null,
-    lastDroppedValue:pending.length?pending[0].value:fresh.lastDroppedValue,
-    phase:'drop',turnStartTime:Date.now()
-  });
-  hasPicked=true; selected=[]; toast('✅ Picked from Deck');pickFeedback();resetAfk();
+  await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:currentHand,discardPile:newDiscard,pendingDroppedCards:null,lastDroppedValue:pending.length?pending[0].value:fresh.lastDroppedValue,phase:'drop',turnStartTime:Date.now()});
+  hasPicked=true;selected=[];toast('✅ Picked from Deck');pickFeedback();resetAfk();
   await advanceTurn(fresh);
 }
 
-async function pickDeck() {
-  if(_isPicking) return;
+async function pickDeck(){
+  if(_isPicking)return;
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId||r.phase!=='pick') return;
+  if(!r||r.currentTurnId!==myId||r.phase!=='pick')return;
   _isPicking=true;
-  try {
+  try{
     let deck=[...(r.deck||[])];
     if(deck.length===0){
       toast('Deck empty → Reshuffling…');
@@ -1474,20 +1271,20 @@ async function pickDeck() {
       deck=newDeck;
     }
     const pickedCard=deck.shift();
-    await db.ref('rooms/'+roomId).update({deck:deck});
+    await db.ref('rooms/'+roomId).update({deck});
     await performPickFromDeck(pickedCard);
-  } finally { _isPicking=false; }
+  }finally{_isPicking=false;}
 }
 
-async function pickDiscard() {
-  if(_isPicking) return;
+async function pickDiscard(){
+  if(_isPicking)return;
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId||r.phase!=='pick') return;
+  if(!r||r.currentTurnId!==myId||r.phase!=='pick')return;
   _isPicking=true;
-  try {
+  try{
     const snap=await db.ref('rooms/'+roomId).get();
     const fresh=snap.val();
-    if(fresh.currentTurnId!==myId||fresh.phase!=='pick') return;
+    if(fresh.currentTurnId!==myId||fresh.phase!=='pick')return;
     const pendingRaw=fresh.pendingDroppedCards||[];
     const pending=Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw);
     const discardPile=[...(fresh.discardPile||[])];
@@ -1498,24 +1295,19 @@ async function pickDiscard() {
     const pendingIds=new Set(pending.map(c=>c.id));
     currentHand=currentHand.filter(c=>!pendingIds.has(c.id));
     currentHand.push(pickedCard);
-    // FEATURE 1: Sort after discard pick
     currentHand=sortHand(currentHand);
-    await db.ref('rooms/'+roomId).update({
-      [`hands/${myId}`]:currentHand,discardPile:newDiscard,pendingDroppedCards:null,
-      lastDroppedValue:pending.length?pending[0].value:fresh.lastDroppedValue,
-      phase:'drop',turnStartTime:Date.now()
-    });
-    hasPicked=true; selected=[]; toast('✅ Picked from Discard');pickFeedback();resetAfk();
+    await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:currentHand,discardPile:newDiscard,pendingDroppedCards:null,lastDroppedValue:pending.length?pending[0].value:fresh.lastDroppedValue,phase:'drop',turnStartTime:Date.now()});
+    hasPicked=true;selected=[];toast('✅ Picked from Discard');pickFeedback();resetAfk();
     await advanceTurn(fresh);
-  } finally { _isPicking=false; }
+  }finally{_isPicking=false;}
 }
 
-async function autoPickDeck() {
+async function autoPickDeck(){
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId||r.phase!=='pick') return;
-  if(_isPicking) return;
+  if(!r||r.currentTurnId!==myId||r.phase!=='pick')return;
+  if(_isPicking)return;
   _isPicking=true;
-  try {
+  try{
     let deck=[...(r.deck||[])];
     if(!deck.length){
       let discard=[...(r.discardPile||[])];
@@ -1526,18 +1318,16 @@ async function autoPickDeck() {
       deck=newDeck;
     }
     const pickedCard=deck.shift();
-    await db.ref('rooms/'+roomId).update({deck:deck});
+    await db.ref('rooms/'+roomId).update({deck});
     await performPickFromDeck(pickedCard);
-  } finally { _isPicking=false; }
+  }finally{_isPicking=false;}
 }
 
-// ───────────────────────────────────────
-// DROP LOGIC
-// ───────────────────────────────────────
-async function doDropCards() {
+// ─── DROP LOGIC ───
+async function doDropCards(){
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId||r.phase!=='drop') return;
-  if(r.pendingShowPlayerId===myId) return;
+  if(!r||r.currentTurnId!==myId||r.phase!=='drop')return;
+  if(r.pendingShowPlayerId===myId)return;
   const n=selected.length;
   if(n<1||n>4){toast('Select 1 to 4 cards to drop');return;}
   const hand0=r.hands?.[myId]||[];
@@ -1548,46 +1338,41 @@ async function doDropCards() {
   let hand=[...(fresh.hands?.[myId]||[])];
   const sorted=[...selected].sort((a,b)=>b-a);
   const dropped=sorted.map(i=>hand.splice(i,1)[0]);
-  // FEATURE 1: Sort hand after dropping
   hand=sortHand(hand);
   const droppedValue=dropped[0].value;
   const lastVal=fresh.lastDroppedValue||null;
   const matchesLast=lastVal&&droppedValue===lastVal;
   const handWillBecomeZero=hand.length===0;
-  selected=[]; hasPicked=false;
-
+  selected=[];hasPicked=false;
   if(handWillBecomeZero){
     if(matchesLast||n>=3){
       const dp=[...(fresh.discardPile||[]),...dropped];
       await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:hand,discardPile:dp,pendingDroppedCards:null,lastDroppedValue:droppedValue,pendingShowPlayerId:myId,phase:'drop',turnStartTime:Date.now()});
       toast('🎯 Hand empty! Press SHOW on your next turn.');
       await advanceTurn(fresh);
-    } else {
+    }else{
       await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:hand,pendingDroppedCards:dropped,pendingShowPlayerId:null,lastDroppedValue:droppedValue,phase:'pick',turnStartTime:Date.now()});
       toast('Last card dropped — Pick one card to continue');
     }
     return;
   }
-
   const needPick=!matchesLast&&n<3;
   if(!needPick){
     const dp=[...(fresh.discardPile||[]),...dropped];
     await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:hand,discardPile:dp,pendingDroppedCards:null,lastDroppedValue:droppedValue,phase:'drop',turnStartTime:Date.now()});
     toast(matchesLast?`Matched ${lastVal} — Turn ended`:`Dropped ${n} card(s)`);
-    dropFeedback(n,matchesLast,true);resetAfk();dropFeedback(n,matchesLast,!needPick);
+    dropFeedback(n,matchesLast,true);resetAfk();
     await advanceTurn(fresh);
-  } else {
+  }else{
     await db.ref('rooms/'+roomId).update({[`hands/${myId}`]:hand,pendingDroppedCards:dropped,lastDroppedValue:droppedValue,phase:'pick',turnStartTime:Date.now()});
     toast('Dropped — now pick a card');dropFeedback(n,false,false);resetAfk();
   }
 }
 
-// ───────────────────────────────────────
-// SHOW LOGIC
-// ───────────────────────────────────────
-async function doShow() {
+// ─── SHOW LOGIC ───
+async function doShow(){
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId) return;
+  if(!r||r.currentTurnId!==myId)return;
   const snap=await db.ref('rooms/'+roomId).get();
   const fresh=snap.val();
   const hand=(fresh.hands&&fresh.hands[myId])||[];
@@ -1596,9 +1381,9 @@ async function doShow() {
   await endRound(fresh,myId,'show');
 }
 
-async function doPendingShow() {
+async function doPendingShow(){
   const r=gameSnap;
-  if(!r||r.currentTurnId!==myId||r.pendingShowPlayerId!==myId) return;
+  if(!r||r.currentTurnId!==myId||r.pendingShowPlayerId!==myId)return;
   const snap=await db.ref('rooms/'+roomId).get();
   const fresh=snap.val();
   if(fresh.pendingShowPlayerId!==myId){toast('Show state changed — try again');return;}
@@ -1607,23 +1392,21 @@ async function doPendingShow() {
   await endRound(fresh,myId,'empty_hand');
 }
 
-async function advanceTurn(previousSnap) {
+async function advanceTurn(previousSnap){
   _autoActing=false;
   const snap=await db.ref('rooms/'+roomId).get();
   const r=snap.val();
   const order=(r.turnOrder||[]).filter(pid=>{const p=r.players?.[pid];return p&&!p.eliminated&&!p.left;});
-  if(!order.length) return;
+  if(!order.length)return;
   let currIndex=order.indexOf(r.currentTurnId);
-  if(currIndex===-1) currIndex=0;
+  if(currIndex===-1)currIndex=0;
   const nextPlayer=order[(currIndex+1)%order.length];
   await db.ref('rooms/'+roomId).update({currentTurnId:nextPlayer,phase:'drop',turnStartTime:Date.now(),pendingDroppedCards:null});
 }
 
-// ───────────────────────────────────────
-// LEAVE GAME
-// ───────────────────────────────────────
-async function leaveGame() {
-  if(!confirm('Leave the game?')) return;
+// ─── LEAVE GAME ───
+async function leaveGame(){
+  if(!confirm('Leave the game?'))return;
   const snap=await db.ref('rooms/'+roomId).get();
   const fresh=snap.val();
   if(!fresh){location.reload();return;}
@@ -1633,665 +1416,283 @@ async function leaveGame() {
   const updates={};
   if(pending.length>0){updates.discardPile=[...(fresh.discardPile||[]),...pending];updates.pendingDroppedCards=null;updates.lastDroppedValue=pending[0].value;}
   updates[`players/${myId}/left`]=true;updates[`players/${myId}/eliminated`]=true;updates[`hands/${myId}`]=[];
-  if(fresh.pendingShowPlayerId===myId) updates.pendingShowPlayerId=null;
+  if(fresh.pendingShowPlayerId===myId)updates.pendingShowPlayerId=null;
   const newOrder=(fresh.turnOrder||[]).filter(pid=>pid!==myId);
   updates.turnOrder=newOrder;
   const remaining=Object.values(fresh.players||{}).filter(p=>p.id!==myId&&!p.eliminated&&!p.left);
   if(remaining.length<=1){updates.status='finished';updates.finalWinner=remaining[0]||null;await db.ref('rooms/'+roomId).update(updates);}
   else{if(wasMyTurn){updates.currentTurnId=newOrder[0];updates.phase='drop';updates.turnStartTime=Date.now();}await db.ref('rooms/'+roomId).update(updates);}
   clearInterval(timerInt);
-  if(roomRef) roomRef.off('value');
-  if(chatRef) chatRef.off('value');
+  if(roomRef)roomRef.off('value');
+  if(chatRef)chatRef.off('value');
   location.reload();
 }
 
-async function endRound(r, winnerId, reason) {
-  const hands = r.hands || {};
-  const players = { ...r.players };
-  const scores = {};
-  let penalty = false;
-  let actualWinnerId = winnerId;
-
-  if (reason === 'show') {
-    const wScore = handTotal(hands[winnerId] || []);
-    let valid = true;
-    let lowestScore = Infinity;
-    let lowestPid = null;
-
-    for (const [pid, hand] of Object.entries(hands)) {
-      if (pid === winnerId) continue;
-      const s = handTotal(hand);
-      if (s < wScore) valid = false;
-      if (s < lowestScore) {
-        lowestScore = s;
-        lowestPid = pid;
-      }
+async function endRound(r,winnerId,reason){
+  const hands=r.hands||{},players={...r.players},scores={};
+  let penalty=false,actualWinnerId=winnerId;
+  if(reason==='show'){
+    const wScore=handTotal(hands[winnerId]||[]);
+    let valid=true,lowestScore=Infinity,lowestPid=null;
+    for(const[pid,hand]of Object.entries(hands)){
+      if(pid===winnerId)continue;
+      const s=handTotal(hand);
+      if(s<wScore)valid=false;
+      if(s<lowestScore){lowestScore=s;lowestPid=pid;}
     }
-
-    if (valid) {
-      scores[winnerId] = 0;
-    } else {
-      scores[winnerId] = 25;
-      penalty = true;
-      actualWinnerId = lowestPid || winnerId;
-    }
-  } 
-  else if (reason === 'empty_hand') {
-    scores[winnerId] = 0;
-  }
-
-  // Add points to others
-  for (const [pid, hand] of Object.entries(hands)) {
-    if (scores[pid] === undefined) {
-      scores[pid] = handTotal(hand);
+    if(valid){scores[winnerId]=0;}
+    else{scores[winnerId]=25;penalty=true;actualWinnerId=lowestPid||winnerId;}
+  }else if(reason==='empty_hand'){scores[winnerId]=0;}
+  for(const[pid,hand]of Object.entries(hands)){if(scores[pid]===undefined)scores[pid]=handTotal(hand);}
+  for(const[pid,addPoints]of Object.entries(scores)){
+    if(players[pid]){
+      const finalAdd=(pid===actualWinnerId)?0:addPoints;
+      players[pid].score=(players[pid].score||0)+finalAdd;
+      if(players[pid].score>=101)players[pid].eliminated=true;
     }
   }
-
-  // Update cumulative scores
-  for (const [pid, addPoints] of Object.entries(scores)) {
-    if (players[pid]) {
-      const finalAdd = (pid === actualWinnerId) ? 0 : addPoints;
-      players[pid].score = (players[pid].score || 0) + finalAdd;
-      if (players[pid].score >= 101) {
-        players[pid].eliminated = true;
-      }
-    }
+  const surviving=Object.values(players).filter(p=>!p.eliminated&&!p.left);
+  
+  // Bot quips on show
+  if(r.players[winnerId]&&isBot(winnerId)){
+    setTimeout(()=>botSendChat(r.players[winnerId],4),500);
   }
-
-  const surviving = Object.values(players).filter(p => !p.eliminated && !p.left);
-
-  await db.ref('rooms/' + roomId).update({
-    players,
-    roundScores: scores,
-    roundWinnerId: actualWinnerId,
-    roundReason: reason,
-    penaltyApplied: penalty,
-    pendingShowPlayerId: null,
-    status: surviving.length <= 1 ? 'finished' : 'round_end',
-    finalWinner: surviving.length <= 1 ? (surviving[0] || null) : null
+  
+  await db.ref('rooms/'+roomId).update({
+    players,roundScores:scores,roundWinnerId:actualWinnerId,roundReason:reason,
+    penaltyApplied:penalty,pendingShowPlayerId:null,
+    status:surviving.length<=1?'finished':'round_end',
+    finalWinner:surviving.length<=1?(surviving[0]||null):null
   });
 }
-// ───────────────────────────────────────
-// ROUND RESULT
-// ───────────────────────────────────────
-function showRoundResult(r) { return showRoundResultEnhanced(r); } function _origShowRoundResult(r) {
-  if(resultShown) return; resultShown=true;
-  const wId=r.roundWinnerId,wName=r.players[wId]?.name||'?',pen=r.penaltyApplied,scores=r.roundScores||{},players=r.players||{};
-  const rows=Object.entries(scores).map(([pid,sc])=>{
-    const p=players[pid],isW=pid===wId&&!pen,isP=pid===wId&&pen,isE=p?.eliminated;
-    const cls=isW?'w-row':isP?'p-row':isE?'e-row':'';
-    return `<tr class="${cls}"><td>${p?.name||pid}${pid===myId?' (you)':''}</td><td>${sc>0?'+'+sc:'0 ✓'}</td><td><b>${p?.score||0}</b></td><td>${isE?'❌ Out':'✅ In'}</td></tr>`;
-  }).join('');
-  const isHost=r.hostId===myId;
-  openModal(`<h2>${pen?'❌ Invalid Show!':r.roundReason==='empty_hand'?'🎉 Empty Hand Win!':'🎯 Show!'}</h2>
-    <p>${pen?wName+' declared invalid show — 25 penalty points.':wName+' wins this round!'}</p>
-    <table class="score-tbl"><thead><tr><th>Player</th><th>+Pts</th><th>Total</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table>
-    ${isHost?`<button class="btn btn-green" style="margin-top:.5rem;" onclick="nextRound()">Next Round →</button>`:`<p style="color:var(--text3);margin-top:1rem;">Waiting for host to start next round…</p>`}`);
-}
 
-// ───────────────────────────────────────
-// AUTO NEXT ROUND SYSTEM
-// ───────────────────────────────────────
-let _anrTimer = null;        // setInterval for countdown display
-let _anrTriggered = false;   // local guard so we don't call twice
+// ─── ROUND RESULT ───
+function showRoundResult(r){return showRoundResultEnhanced(r);}
 
-function startAutoNextCountdown(targetMs) {
-  clearInterval(_anrTimer);
-  _anrTriggered = false;
-
-  function tick() {
-    const remaining = Math.ceil((targetMs - Date.now()) / 1000);
-    const textEl  = document.getElementById('anr-text');
-    const barEl   = document.getElementById('anr-bar');
-
-    if (!textEl) { clearInterval(_anrTimer); return; }
-
-    if (remaining > 0) {
-      textEl.textContent = `Next round starts in ${remaining}s…`;
-      const pct = Math.min(100, (remaining / 10) * 100);
-      if (barEl) {
-        barEl.style.width = pct + '%';
-        barEl.style.background = remaining <= 3 ? 'var(--gold)' : 'var(--green)';
-      }
-
-      if (remaining <= 3) {
-        textEl.classList.add('anr-hot');
-        SoundManager.play('countdownFinal');
-      } else {
-        textEl.classList.remove('anr-hot');
-      }
-    } else {
-      // Time's up — attempt to start next round via Firebase transaction
-      clearInterval(_anrTimer);
-      if (!_anrTriggered) {
-        _anrTriggered = true;
-        attemptAutoNextRound();
-      }
-    }
+// ─── AUTO NEXT ROUND ───
+let _anrTimer=null,_anrTriggered=false;
+function startAutoNextCountdown(targetMs){
+  clearInterval(_anrTimer);_anrTriggered=false;
+  function tick(){
+    const remaining=Math.ceil((targetMs-Date.now())/1000);
+    const textEl=document.getElementById('anr-text'),barEl=document.getElementById('anr-bar');
+    if(!textEl){clearInterval(_anrTimer);return;}
+    if(remaining>0){
+      textEl.textContent=`Next round starts in ${remaining}s…`;
+      const pct=Math.min(100,(remaining/10)*100);
+      if(barEl){barEl.style.width=pct+'%';barEl.style.background=remaining<=3?'var(--gold)':'var(--green)';}
+      if(remaining<=3){textEl.classList.add('anr-hot');SoundManager.play('countdownFinal');}
+      else textEl.classList.remove('anr-hot');
+    }else{clearInterval(_anrTimer);if(!_anrTriggered){_anrTriggered=true;attemptAutoNextRound();}}
   }
-
-  tick(); // run immediately
-  _anrTimer = setInterval(tick, 1000);
+  tick();_anrTimer=setInterval(tick,1000);
 }
 
-async function attemptAutoNextRound() {
-  if (!roomId || !gameSnap) return;
-  const r = gameSnap;
-
-  // Safety check — game might have ended
-  const surviving = Object.values(r.players || {}).filter(p => !p.eliminated && !p.left);
-  if (surviving.length <= 1) return; // game over, do nothing
-
-  try {
-    // Use a Firebase transaction to ensure only ONE client starts the round
-    const lockRef = db.ref('rooms/' + roomId + '/nextRoundStarted');
-    const result  = await lockRef.transaction(cur => {
-      if (cur === true) return; // already started — abort transaction
-      return true;              // claim the lock
-    });
-
-    if (!result.committed) {
-      // Another client already won — just wait for the 'playing' status update
-      return;
-    }
-
-    // We won the lock — deal the next round
-    const snap = await db.ref('rooms/' + roomId).get();
-    const fresh = snap.val();
-    if (!fresh || fresh.status !== 'round_end') return; // race — someone else dealt
-
-    const activePlayers = Object.values(fresh.players || {}).filter(p => !p.eliminated && !p.left);
-    if (activePlayers.length <= 1) return;
-
-    const nextStarter = ((fresh.currentStarterIndex || 0) + 1) % activePlayers.length;
-
-    // Show transition overlay locally (other clients will see it via status change)
-    showRoundTransitionOverlay(fresh.round + 1);
-
-    // Brief pause for shuffle animation, then deal
-    setTimeout(() => {
-      SoundManager.play('shuffle');
-      Haptics.soft();
-      dealRound(fresh, activePlayers, (fresh.round || 1) + 1, nextStarter);
-    }, 900);
-
-  } catch(e) {
-    console.warn('attemptAutoNextRound error:', e);
-  }
+async function attemptAutoNextRound(){
+  if(!roomId||!gameSnap)return;
+  const r=gameSnap;
+  const surviving=Object.values(r.players||{}).filter(p=>!p.eliminated&&!p.left);
+  if(surviving.length<=1)return;
+  try{
+    const lockRef=db.ref('rooms/'+roomId+'/nextRoundStarted');
+    const result=await lockRef.transaction(cur=>{if(cur===true)return;return true;});
+    if(!result.committed)return;
+    const snap=await db.ref('rooms/'+roomId).get();
+    const fresh=snap.val();
+    if(!fresh||fresh.status!=='round_end')return;
+    const activePlayers=Object.values(fresh.players||{}).filter(p=>!p.eliminated&&!p.left);
+    if(activePlayers.length<=1)return;
+    const nextStarter=((fresh.currentStarterIndex||0)+1)%activePlayers.length;
+    showRoundTransitionOverlay(fresh.round+1);
+    setTimeout(()=>{SoundManager.play('shuffle');Haptics.soft();dealRound(fresh,activePlayers,(fresh.round||1)+1,nextStarter);},900);
+  }catch(e){console.warn('attemptAutoNextRound error:',e);}
 }
 
-function showRoundTransitionOverlay(roundNum) {
-  const ov = document.getElementById('round-transition-overlay');
-  if (!ov) return;
-  document.getElementById('rto-title').textContent = `Round ${roundNum} Starting…`;
-  document.getElementById('rto-sub').textContent   = 'Shuffling & dealing cards…';
+function showRoundTransitionOverlay(roundNum){
+  const ov=document.getElementById('round-transition-overlay');if(!ov)return;
+  document.getElementById('rto-title').textContent=`Round ${roundNum} Starting…`;
+  document.getElementById('rto-sub').textContent='Shuffling & dealing cards…';
   ov.classList.add('show');
-
-  // Table glow
-  const tc = document.querySelector('.table-center');
-  if (tc) { tc.classList.add('table-dealing'); setTimeout(() => tc.classList.remove('table-dealing'), 1300); }
-
-  // Auto-hide after deal completes (the 'playing' listener will close modal + overlay)
-  setTimeout(() => ov.classList.remove('show'), 2200);
+  const tc=document.querySelector('.table-center');
+  if(tc){tc.classList.add('table-dealing');setTimeout(()=>tc.classList.remove('table-dealing'),1300);}
+  setTimeout(()=>ov.classList.remove('show'),2200);
 }
 
-// Keep nextRound() for backward compat — now delegates to the auto system
-async function nextRound() {
-  resultShown = false;
-  closeModal();
-  clearInterval(_anrTimer);
-  _anrTriggered = true;
-  hasPicked = false;
-  selected  = [];
+async function nextRound(){
+  resultShown=false;closeModal();clearInterval(_anrTimer);_anrTriggered=true;hasPicked=false;selected=[];
   await attemptAutoNextRound();
 }
 
-// ───────────────────────────────────────
-// FINAL WINNER
-// ───────────────────────────────────────
-function showFinalWinner(r) {
+// ─── FINAL WINNER ───
+function showFinalWinner(r){
   clearInterval(timerInt);
-  if(roomRef) roomRef.off('value');
+  if(roomRef)roomRef.off('value');
   const winner=r.finalWinner||Object.values(r.players||{}).filter(p=>!p.eliminated&&!p.left)[0]||null;
-  const leavers=Object.values(r.players||{}).filter(p=>p.left).length;
+  const isHuman=winner&&!isBot(winner.id);
+  const isBotWin=winner&&isBot(winner.id);
   document.getElementById('winner-name').textContent=winner?winner.name:'Game Over';
-  document.getElementById('winner-sub').textContent=winner?(leavers>0?`🏆 ${winner.name} wins — all opponents left!`:`🏆 ${winner.name} wins with ${winner.score} cumulative points!`):'All players eliminated.';
-  showScreen('winner');setTimeout(()=>{launchConfetti();SoundManager.play('celebration');Haptics.strong();},300);
+  const diffLabel=r.botDifficulty?`<span class="diff-badge">${r.botDifficulty}</span>`:'';
+  document.getElementById('winner-sub').textContent='';
+  document.getElementById('winner-sub').innerHTML=winner
+    ?isBotWin
+      ?`🤖 Computer wins this time! ${diffLabel} Better luck next game!`
+      :`🏆 ${winner.name} wins with ${winner.score} cumulative points!`
+    :'All players eliminated.';
+  showScreen('winner');
+  setTimeout(()=>{launchConfetti();SoundManager.play('celebration');Haptics.strong();},300);
 }
 
-// ══════════════════════════════════════════
-// ENHANCED UX — SOUND MANAGER
-// ══════════════════════════════════════════
-const SoundManager = (() => {
-  let muted = false;
-  let audioCtx = null;
-  let lastSound = {};
-  const MIN_INTERVAL = 400;
-  const interactionDone = { v: false };
-
-  function getCtx() {
-    if (!audioCtx) {
-      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e) {}
-    }
-    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-    return audioCtx;
-  }
-
-  function canPlay(id) {
-    const now = Date.now();
-    if ((now - (lastSound[id] || 0)) < MIN_INTERVAL) return false;
-    lastSound[id] = now;
-    return true;
-  }
-
-  function tone(freq, type, dur, vol=0.3, delay=0) {
-    if (muted) return;
-    const ctx = getCtx(); if (!ctx) return;
-    try {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.type = type; osc.frequency.value = freq;
-      const t = ctx.currentTime + delay;
-      gain.gain.setValueAtTime(vol, t);
-      gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
-      osc.start(t); osc.stop(t + dur);
-    } catch(e) {}
-  }
-
-  function noise(dur, vol=0.15) {
-    if (muted) return;
-    const ctx = getCtx(); if (!ctx) return;
-    try {
-      const bufSize = Math.floor(ctx.sampleRate * dur);
-      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-      const d = buf.getChannelData(0);
-      for (let i = 0; i < bufSize; i++) d[i] = (Math.random() * 2 - 1) * vol;
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      const g = ctx.createGain();
-      g.gain.setValueAtTime(1, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
-      src.connect(g); g.connect(ctx.destination);
-      src.start();
-    } catch(e) {}
-  }
-
-  const sounds = {
-    turnStart() {
-      if (!canPlay('turn')) return;
-      // Bright upward chime: G4 -> C5 -> G5 — clear "your turn!" notification
-      tone(392, 'sine', .15, .18);
-      tone(523, 'sine', .18, .22, .13);
-      tone(784, 'sine', .28, .28, .24);
-    },
-    cardDrop() {
-      if (!canPlay('drop')) return;
-      // Dull thud — card landing on felt table
-      tone(180, 'triangle', .12, .28);
-      tone(120, 'triangle', .18, .18, .05);
-      noise(0.08, .07);
-    },
-    cardPick() {
-      if (!canPlay('pick')) return;
-      // Crisp upward swoosh — distinctly lighter/higher than drop
-      tone(660, 'sine', .06, .15);
-      tone(880, 'sine', .12, .2, .04);
-      tone(1100, 'sine', .08, .1, .1);
-    },
-    timerTick() {
-      if (!canPlay('tick')) return;
-      tone(880, 'square', .06, .08);
-    },
-    timeout() {
-      tone(200, 'sawtooth', .4, .3);
-      tone(160, 'sawtooth', .5, .25, .3);
-    },
-    validDeclare() {
-      if (muted) return;
-      [0,.1,.2,.3,.4,.5].forEach((d,i) => {
-        const freqs = [523,659,784,1047,1175,1319];
-        tone(freqs[i], 'sine', .3, .2, d);
-      });
-    },
-    invalidDeclare() {
-      if (muted) return;
-      tone(180, 'sawtooth', .3, .35);
-      tone(150, 'sawtooth', .4, .3, .25);
-      tone(120, 'sawtooth', .5, .25, .5);
-    },
-    celebration() {
-      if (muted) return;
-      const seq = [523,659,784,659,784,1047];
-      seq.forEach((f,i) => tone(f,'sine',.25,.2,i*.1));
-      setTimeout(() => {
-        const seq2 = [784,880,988,880,988,1175];
-        seq2.forEach((f,i) => tone(f,'sine',.25,.15,i*.1));
-      }, 700);
-    },
-    playerJoined() {
-      tone(440,'sine',.1,.15); tone(550,'sine',.15,.12,.1);
-    },
-    playerLeft() {
-      tone(330,'sine',.2,.15); tone(220,'sine',.25,.12,.15);
-    },
-    shuffle() {
-      // Card shuffle: rapid noise bursts
-      if (muted) return;
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => noise(0.06, 0.18), i * 55);
-      }
-      tone(320, 'triangle', .08, .12, .1);
-      tone(380, 'triangle', .08, .1, .22);
-    },
-    countdownTick() {
-      if (!canPlay('cdtick')) return;
-      tone(660, 'sine', .05, .12);
-    },
-    countdownFinal() {
-      // 3-2-1 urgent tick
-      if (!canPlay('cdfinal')) return;
-      tone(880, 'square', .07, .18);
-    }
+// ════════════════════════════════════════
+// SOUND MANAGER
+// ════════════════════════════════════════
+const SoundManager=(()=>{
+  let muted=false,audioCtx=null,lastSound={};
+  const MIN_INTERVAL=400,interactionDone={v:false};
+  function getCtx(){if(!audioCtx){try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+  function canPlay(id){const now=Date.now();if((now-(lastSound[id]||0))<MIN_INTERVAL)return false;lastSound[id]=now;return true;}
+  function tone(freq,type,dur,vol=0.3,delay=0){if(muted)return;const ctx=getCtx();if(!ctx)return;try{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);osc.type=type;osc.frequency.value=freq;const t=ctx.currentTime+delay;gain.gain.setValueAtTime(vol,t);gain.gain.exponentialRampToValueAtTime(0.001,t+dur);osc.start(t);osc.stop(t+dur);}catch(e){}}
+  function noise(dur,vol=0.15){if(muted)return;const ctx=getCtx();if(!ctx)return;try{const bufSize=Math.floor(ctx.sampleRate*dur),buf=ctx.createBuffer(1,bufSize,ctx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<bufSize;i++)d[i]=(Math.random()*2-1)*vol;const src=ctx.createBufferSource();src.buffer=buf;const g=ctx.createGain();g.gain.setValueAtTime(1,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);src.connect(g);g.connect(ctx.destination);src.start();}catch(e){}}
+  const sounds={
+    turnStart(){if(!canPlay('turn'))return;tone(392,'sine',.15,.18);tone(523,'sine',.18,.22,.13);tone(784,'sine',.28,.28,.24);},
+    cardDrop(){if(!canPlay('drop'))return;tone(180,'triangle',.12,.28);tone(120,'triangle',.18,.18,.05);noise(0.08,.07);},
+    cardPick(){if(!canPlay('pick'))return;tone(660,'sine',.06,.15);tone(880,'sine',.12,.2,.04);tone(1100,'sine',.08,.1,.1);},
+    timerTick(){if(!canPlay('tick'))return;tone(880,'square',.06,.08);},
+    timeout(){tone(200,'sawtooth',.4,.3);tone(160,'sawtooth',.5,.25,.3);},
+    validDeclare(){if(muted)return;[0,.1,.2,.3,.4,.5].forEach((d,i)=>{const freqs=[523,659,784,1047,1175,1319];tone(freqs[i],'sine',.3,.2,d);});},
+    invalidDeclare(){if(muted)return;tone(180,'sawtooth',.3,.35);tone(150,'sawtooth',.4,.3,.25);tone(120,'sawtooth',.5,.25,.5);},
+    celebration(){if(muted)return;const seq=[523,659,784,659,784,1047];seq.forEach((f,i)=>tone(f,'sine',.25,.2,i*.1));setTimeout(()=>{const seq2=[784,880,988,880,988,1175];seq2.forEach((f,i)=>tone(f,'sine',.25,.15,i*.1));},700);},
+    shuffle(){if(muted)return;for(let i=0;i<6;i++)setTimeout(()=>noise(0.06,0.18),i*55);tone(320,'triangle',.08,.12,.1);tone(380,'triangle',.08,.1,.22);},
+    countdownFinal(){if(!canPlay('cdfinal'))return;tone(880,'square',.07,.18);}
   };
-
-  return {
-    play(name) {
-      if (!interactionDone.v) return;
-      if (sounds[name]) sounds[name]();
-    },
-    toggleMute() {
-      muted = !muted;
-      return muted;
-    },
-    isMuted() { return muted; },
-    unlock() { interactionDone.v = true; getCtx(); }
+  return{
+    play(name){if(!interactionDone.v)return;if(sounds[name])sounds[name]();},
+    toggleMute(){muted=!muted;return muted;},
+    isMuted(){return muted;},
+    unlock(){interactionDone.v=true;getCtx();}
   };
 })();
 
-// ══════════════════════════════════════════
-// HAPTICS
-// ══════════════════════════════════════════
-const Haptics = {
-  short() { try { navigator.vibrate && navigator.vibrate(30); } catch(e){} },
-  soft()  { try { navigator.vibrate && navigator.vibrate([20,30,20]); } catch(e){} },
-  strong(){ try { navigator.vibrate && navigator.vibrate([50,30,50,30,80]); } catch(e){} },
-  error() { try { navigator.vibrate && navigator.vibrate([80,50,80]); } catch(e){} }
+const Haptics={
+  short(){try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}},
+  soft(){try{navigator.vibrate&&navigator.vibrate([20,30,20]);}catch(e){}},
+  strong(){try{navigator.vibrate&&navigator.vibrate([50,30,50,30,80]);}catch(e){}},
+  error(){try{navigator.vibrate&&navigator.vibrate([80,50,80]);}catch(e){}}
 };
 
-// ══════════════════════════════════════════
-// TURN BANNER
-// ══════════════════════════════════════════
-let _turnBannerTimer = null;
-function showYourTurnBanner() {
-  const banner = document.getElementById('your-turn-banner');
-  if (!banner) return;
-  clearTimeout(_turnBannerTimer);
-  banner.classList.add('show');
-  _turnBannerTimer = setTimeout(() => banner.classList.remove('show'), 2800);
+let _turnBannerTimer=null;
+function showYourTurnBanner(){const banner=document.getElementById('your-turn-banner');if(!banner)return;clearTimeout(_turnBannerTimer);banner.classList.add('show');_turnBannerTimer=setTimeout(()=>banner.classList.remove('show'),2800);}
+function hideYourTurnBanner(){const banner=document.getElementById('your-turn-banner');if(banner)banner.classList.remove('show');}
+
+let _floatTimer=null;
+function showFloatMsg(html,cls='',dur=1800){const el=document.getElementById('float-msg');if(!el)return;el.innerHTML=`<div class="float-msg-inner ${cls}">${html}</div>`;el.classList.add('show');clearTimeout(_floatTimer);_floatTimer=setTimeout(()=>el.classList.remove('show'),dur);}
+
+function showPickHelper(show){const el=document.getElementById('pick-helper');if(!el)return;if(show)el.classList.add('show');else el.classList.remove('show');}
+function pulseTable(){const tc=document.querySelector('.table-center');if(!tc)return;tc.classList.remove('table-pulse');void tc.offsetWidth;tc.classList.add('table-pulse');setTimeout(()=>tc.classList.remove('table-pulse'),900);}
+
+function launchConfetti(){
+  const container=document.createElement('div');container.className='confetti-container';document.body.appendChild(container);
+  const colors=['#f5c842','#5dcaa5','#e24b4a','#fff','#60a5fa','#f472b6'];
+  for(let i=0;i<80;i++){const piece=document.createElement('div');piece.className='confetti-piece';const color=colors[Math.floor(Math.random()*colors.length)];piece.style.cssText=`left:${Math.random()*100}%;background:${color};width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${2+Math.random()*2}s;animation-delay:${Math.random()*.5}s;`;container.appendChild(piece);}
+  setTimeout(()=>container.remove(),4000);
 }
 
-function hideYourTurnBanner() {
-  const banner = document.getElementById('your-turn-banner');
-  if (banner) banner.classList.remove('show');
-}
+function shakeElement(selector){const el=document.querySelector(selector);if(!el)return;el.classList.remove('shaking');void el.offsetWidth;el.classList.add('shaking');setTimeout(()=>el.classList.remove('shaking'),600);}
 
-// ══════════════════════════════════════════
-// FLOATING MESSAGE
-// ══════════════════════════════════════════
-let _floatTimer = null;
-function showFloatMsg(html, cls='', dur=1800) {
-  const el = document.getElementById('float-msg');
-  if (!el) return;
-  el.innerHTML = `<div class="float-msg-inner ${cls}">${html}</div>`;
-  el.classList.add('show');
-  clearTimeout(_floatTimer);
-  _floatTimer = setTimeout(() => el.classList.remove('show'), dur);
-}
-
-// ══════════════════════════════════════════
-// PICK HELPER TEXT
-// ══════════════════════════════════════════
-function showPickHelper(show) {
-  const el = document.getElementById('pick-helper');
-  if (!el) return;
-  if (show) { el.classList.add('show'); }
-  else { el.classList.remove('show'); }
-}
-
-// ══════════════════════════════════════════
-// TABLE PULSE
-// ══════════════════════════════════════════
-function pulseTable() {
-  const tc = document.querySelector('.table-center');
-  if (!tc) return;
-  tc.classList.remove('table-pulse');
-  void tc.offsetWidth;
-  tc.classList.add('table-pulse');
-  setTimeout(() => tc.classList.remove('table-pulse'), 900);
-}
-
-// ══════════════════════════════════════════
-// CONFETTI
-// ══════════════════════════════════════════
-function launchConfetti() {
-  const container = document.createElement('div');
-  container.className = 'confetti-container';
-  document.body.appendChild(container);
-  const colors = ['#f5c842','#5dcaa5','#e24b4a','#fff','#60a5fa','#f472b6'];
-  for (let i = 0; i < 80; i++) {
-    const piece = document.createElement('div');
-    piece.className = 'confetti-piece';
-    const color = colors[Math.floor(Math.random() * colors.length)];
-    piece.style.cssText = `
-      left:${Math.random()*100}%;
-      background:${color};
-      width:${6+Math.random()*8}px;
-      height:${6+Math.random()*8}px;
-      border-radius:${Math.random()>.5?'50%':'2px'};
-      animation-duration:${2+Math.random()*2}s;
-      animation-delay:${Math.random()*.5}s;
-    `;
-    container.appendChild(piece);
-  }
-  setTimeout(() => container.remove(), 4000);
-}
-
-// ══════════════════════════════════════════
-// SHAKE EFFECT
-// ══════════════════════════════════════════
-function shakeElement(selector) {
-  const el = document.querySelector(selector);
-  if (!el) return;
-  el.classList.remove('shaking');
-  void el.offsetWidth;
-  el.classList.add('shaking');
-  setTimeout(() => el.classList.remove('shaking'), 600);
-}
-
-// ══════════════════════════════════════════
-// TURN STATE TRACKING (prevent repeat alerts)
-// ══════════════════════════════════════════
-let _lastAlertedTurnId = null;
-let _lastTurnStartTime = null;
-
-function handleTurnAlert(r) {
-  const isMyTurn = r.currentTurnId === myId;
-  const turnStartTime = r.turnStartTime || 0;
-
-  if (isMyTurn && (
-    _lastAlertedTurnId !== r.currentTurnId ||
-    _lastTurnStartTime !== turnStartTime
-  )) {
-    _lastAlertedTurnId = r.currentTurnId;
-    _lastTurnStartTime = turnStartTime;
-
-    SoundManager.play('turnStart');
-    Haptics.short();
-    showYourTurnBanner();
-    pulseTable();
-
-    // Hand glow
-    const hw = document.querySelector('.my-hand-wrap');
-    if (hw) hw.classList.add('my-turn-glow');
-  } else if (!isMyTurn) {
-    const hw = document.querySelector('.my-hand-wrap');
-    if (hw) hw.classList.remove('my-turn-glow');
+let _lastAlertedTurnId=null,_lastTurnStartTime=null;
+function handleTurnAlert(r){
+  const isMyTurn=r.currentTurnId===myId,turnStartTime=r.turnStartTime||0;
+  if(isMyTurn&&(_lastAlertedTurnId!==r.currentTurnId||_lastTurnStartTime!==turnStartTime)){
+    _lastAlertedTurnId=r.currentTurnId;_lastTurnStartTime=turnStartTime;
+    SoundManager.play('turnStart');Haptics.short();showYourTurnBanner();pulseTable();
+    const hw=document.querySelector('.my-hand-wrap');if(hw)hw.classList.add('my-turn-glow');
+  }else if(!isMyTurn){
+    const hw=document.querySelector('.my-hand-wrap');if(hw)hw.classList.remove('my-turn-glow');
   }
 }
 
-// ══════════════════════════════════════════
-// ENHANCED TIMER (seconds countdown)
-// ══════════════════════════════════════════
-let _lastTickSec = -1;
-let _tickingStarted = false;
-
-// Leader election: lowest connected player UID enforces AFK for everyone
-function amLeader(r) {
-  const connectedIds = Object.entries(r.players || {})
-    .filter(([pid, p]) => p.connected && !p.left && !p.eliminated)
-    .map(([pid]) => pid)
-    .sort();
-  return connectedIds.length > 0 && connectedIds[0] === myId;
+let _lastTickSec=-1;
+function amLeader(r){
+  const connectedIds=Object.entries(r.players||{}).filter(([pid,p])=>!isBot(pid)&&p.connected&&!p.left&&!p.eliminated).map(([pid])=>pid).sort();
+  return connectedIds.length>0&&connectedIds[0]===myId;
 }
 
-function tickTimerEnhanced() {
-  if (!gameSnap || gameSnap.status !== 'playing') return;
-  const elapsed = (Date.now() - (gameSnap.turnStartTime || Date.now())) / 1000;
-  const remaining = Math.max(0, TURN_SECONDS - elapsed);
-  const pct = Math.max(0, (remaining / TURN_SECONDS) * 100);
-  const fill = document.querySelector('.timer-fill');
-  if (fill) {
-    fill.style.width = pct + '%';
-    fill.classList.toggle('hot', remaining < 5);
-  }
+function tickTimerEnhanced(){
+  if(!gameSnap||gameSnap.status!=='playing')return;
+  const elapsed=(Date.now()-(gameSnap.turnStartTime||Date.now()))/1000;
+  const remaining=Math.max(0,TURN_SECONDS-elapsed);
+  const pct=Math.max(0,(remaining/TURN_SECONDS)*100);
+  const fill=document.querySelector('.timer-fill');
+  if(fill){fill.style.width=pct+'%';fill.classList.toggle('hot',remaining<5);}
+  const secsLeft=Math.ceil(remaining);
+  if(remaining<5&&secsLeft!==_lastTickSec&&gameSnap.currentTurnId===myId){_lastTickSec=secsLeft;SoundManager.play('timerTick');}
+  if(remaining>=5){_lastTickSec=-1;}
 
-  // Tick sound only for MY turn
-  const secsLeft = Math.ceil(remaining);
-  if (remaining < 5 && secsLeft !== _lastTickSec && gameSnap.currentTurnId === myId) {
-    _lastTickSec = secsLeft;
-    SoundManager.play('timerTick');
-  }
-  if (remaining >= 5) { _tickingStarted = false; _lastTickSec = -1; }
-
-  // Timeout enforcement: leader handles ALL players (including AFK/closed tabs)
-  if (elapsed >= TURN_SECONDS && !_autoActing && amLeader(gameSnap)) {
-    const timedOutPid = gameSnap.currentTurnId;
-    if (!timedOutPid) return;
-    if (gameSnap.pendingShowPlayerId === timedOutPid) return;
-    _autoActing = true;
-
-    const isMe = timedOutPid === myId;
-    const phase = gameSnap.phase || 'drop';
-
-    if (isMe) {
-      // My own timeout — use the full AFK flow (sound, message, counter)
-      if (phase === 'drop') {
-        SoundManager.play('timeout');
-        showFloatMsg('⏰ Turn Skipped', '', 1500);
-        toast('⏰ Time up — turn skipped!');
-        incrementAfkAndAct('skip').finally(() => { _autoActing = false; });
-      } else if (phase === 'pick') {
-        SoundManager.play('timeout');
-        showFloatMsg('🃏 Card Auto Picked', '', 1500);
-        toast('⏰ Auto-drawing from deck…');
-        incrementAfkAndAct('pick').finally(() => { _autoActing = false; });
-      } else { _autoActing = false; }
-    } else {
-      // Another player timed out — leader enforces AFK on their behalf
-      enforceAfkForPlayer(timedOutPid, phase).finally(() => { _autoActing = false; });
+  // Only enforce timeout for human players via leader system
+  if(elapsed>=TURN_SECONDS&&!_autoActing){
+    const timedOutPid=gameSnap.currentTurnId;
+    if(!timedOutPid)return;
+    if(isBot(timedOutPid))return; // bots are handled by executeBotTurn, not timeout
+    if(gameSnap.pendingShowPlayerId===timedOutPid)return;
+    if(!amLeader(gameSnap))return;
+    _autoActing=true;
+    const isMe=timedOutPid===myId,phase=gameSnap.phase||'drop';
+    if(isMe){
+      if(phase==='drop'){SoundManager.play('timeout');showFloatMsg('⏰ Turn Skipped','',1500);toast('⏰ Time up — turn skipped!');incrementAfkAndAct('skip').finally(()=>{_autoActing=false;});}
+      else if(phase==='pick'){SoundManager.play('timeout');showFloatMsg('🃏 Card Auto Picked','',1500);toast('⏰ Auto-drawing from deck…');incrementAfkAndAct('pick').finally(()=>{_autoActing=false;});}
+      else _autoActing=false;
+    }else{
+      enforceAfkForPlayer(timedOutPid,phase).finally(()=>{_autoActing=false;});
     }
   }
 }
 
-// ══════════════════════════════════════════
-// PICK PHASE UX
-// ══════════════════════════════════════════
-let _lastPhase = null;
-function handlePickPhaseUX(r) {
-  const tc = document.querySelector('.table-center');
-  if (!tc) return;
-  const isMyTurn = r.currentTurnId === myId;
-  const phase = r.phase || 'drop';
-
-  if (isMyTurn && phase === 'pick') {
-    tc.classList.add('pick-phase');
-    showPickHelper(true);
-  } else {
-    tc.classList.remove('pick-phase');
-    showPickHelper(false);
-  }
+let _lastPhase=null;
+function handlePickPhaseUX(r){
+  const tc=document.querySelector('.table-center');if(!tc)return;
+  const isMyTurn=r.currentTurnId===myId,phase=r.phase||'drop';
+  if(isMyTurn&&phase==='pick'){tc.classList.add('pick-phase');showPickHelper(true);}
+  else{tc.classList.remove('pick-phase');showPickHelper(false);}
 }
 
-// ══════════════════════════════════════════
-// MUTE BUTTON
-// ══════════════════════════════════════════
-function toggleMute() {
-  const m = SoundManager.toggleMute();
-  const btn = document.getElementById('mute-btn');
-  if (btn) btn.textContent = m ? '🔇' : '🔊';
-}
+function toggleMute(){const m=SoundManager.toggleMute();const btn=document.getElementById('mute-btn');if(btn)btn.textContent=m?'🔇':'🔊';}
 
-// ══════════════════════════════════════════
-// ENHANCED ROUND RESULT WITH CARD REVEAL (FIXED)
-// ══════════════════════════════════════════
-function buildCardRevealHTML(cards, isWinner) {
-  if (!cards || !cards.length) return '<div style="color:var(--text4);font-size:0.75rem;">No cards</div>';
-  
-  return `<div class="result-cards-reveal">` +
-    cards.map((c, i) => {
-      if (!c) return '';
-      const red = (c.suit === '♥' || c.suit === '♦') ? ' red-card' : '';
-      const glow = isWinner ? ' winner-card-glow' : '';
-      const delay = `animation-delay:${i * 0.05}s`;
-      
-      if (c.isPrinted || c.isJoker) {
-        return `<div class="card joker-glow${glow}" style="${delay}">🃏</div>`;
-      }
-      return `<div class="card${red}${glow}" style="${delay}">
-        <div class="card-val">${c.value}</div>
-        <div class="card-suit">${c.suit}</div>
-      </div>`;
-    }).join('') +
+// ─── ROUND RESULT ENHANCED ───
+function buildCardRevealHTML(cards,isWinner){
+  if(!cards||!cards.length)return'<div style="color:var(--text4);font-size:0.75rem;">No cards</div>';
+  return`<div class="result-cards-reveal">`+
+    cards.map((c,i)=>{
+      if(!c)return'';
+      const red=(c.suit==='♥'||c.suit==='♦')?' red-card':'';
+      const glow=isWinner?' winner-card-glow':'';
+      const delay=`animation-delay:${i*0.05}s`;
+      if(c.isPrinted||c.isJoker)return`<div class="card joker-glow${glow}" style="${delay}">🃏</div>`;
+      return`<div class="card${red}${glow}" style="${delay}"><div class="card-val">${c.value}</div><div class="card-suit">${c.suit}</div></div>`;
+    }).join('')+
   `</div>`;
 }
 
-function showRoundResultEnhanced(r) {
-  if (resultShown) return; 
-  resultShown = true;
-
-  const wId = r.roundWinnerId;
-  const declarerId = r.pendingShowPlayerId || Object.keys(r.roundScores || {}).find(k => r.roundScores[k] === 25) || wId;
-  const wName = r.players[wId]?.name || '?';
-  const pen = r.penaltyApplied;
-  const scores = r.roundScores || {};
-  const players = r.players || {};
-
-  const rows = Object.entries(scores).map(([pid, sc]) => {
-    const p = players[pid];
-    const isWinner = pid === wId && !pen;
-    const isPenalty = pid === declarerId && pen;
-    const hand = (r.hands && r.hands[pid]) || [];
-    const handHTML = buildCardRevealHTML(hand, isWinner);
-
-    return `
-      <tr class="result-player-header ${isWinner ? 'w-row' : isPenalty ? 'p-row' : ''}">
+function showRoundResultEnhanced(r){
+  if(resultShown)return;resultShown=true;
+  const wId=r.roundWinnerId;
+  const declarerId=r.pendingShowPlayerId||Object.keys(r.roundScores||{}).find(k=>r.roundScores[k]===25)||wId;
+  const wName=r.players[wId]?.name||'?';
+  const pen=r.penaltyApplied,scores=r.roundScores||{},players=r.players||{};
+  const rows=Object.entries(scores).map(([pid,sc])=>{
+    const p=players[pid],isWinner=pid===wId&&!pen,isPenalty=pid===declarerId&&pen;
+    const hand=(r.hands&&r.hands[pid])||[];
+    const handHTML=buildCardRevealHTML(hand,isWinner);
+    return`
+      <tr class="result-player-header ${isWinner?'w-row':isPenalty?'p-row':''}">
         <td colspan="3" class="result-name-cell">
-          <span class="result-name">${isWinner ? '🏆 ' : ''}${p?.name || pid}${pid === myId ? ' <em>(you)</em>' : ''}</span>
-          <span class="result-status-badge">${isWinner ? 'WINNER' : isPenalty ? 'PENALTY' : 'IN'}</span>
-          <span class="result-pts-inline">${sc > 0 ? '+' + sc : '0 ✓'} pts | Total: <b>${p?.score || 0}</b></span>
+          <span class="result-name">${isWinner?'🏆 ':''}${p?.name||pid}${pid===myId?' <em>(you)</em>':''}</span>
+          <span class="result-status-badge">${isWinner?'WINNER':isPenalty?'PENALTY':'IN'}</span>
+          <span class="result-pts-inline">${sc>0?'+'+sc:'0 ✓'} pts | Total: <b>${p?.score||0}</b></span>
         </td>
       </tr>
       <tr class="result-cards-row"><td colspan="3">${handHTML}</td></tr>`;
   }).join('');
-
-  const title = pen ? '❌ Invalid Declaration!' : 
-                r.roundReason === 'empty_hand' ? '🎉 Empty Hand Win!' : '✅ Valid Declaration!';
-
-  const subtitle = pen 
-    ? `${r.players[declarerId]?.name || 'Declarer'} got 25 penalty points. ${wName} wins the round with lowest score!`
-    : `${wName} wins this round!`;
-
+  const title=pen?'❌ Invalid Declaration!':r.roundReason==='empty_hand'?'🎉 Empty Hand Win!':'✅ Valid Declaration!';
+  const subtitle=pen?`${r.players[declarerId]?.name||'Declarer'} got 25 penalty points. ${wName} wins the round!`:`${wName} wins this round!`;
   openModal(`
     <h2>${title}</h2>
     <p style="margin-bottom:1.2rem;">${subtitle}</p>
@@ -2299,302 +1700,132 @@ function showRoundResultEnhanced(r) {
     <div id="auto-next-countdown">
       <div class="anr-text" id="anr-text">Next round starts in 10s…</div>
       <div class="anr-bar-wrap"><div class="anr-bar-fill" id="anr-bar" style="width:100%"></div></div>
-    </div>
-  `);
-
-  const nowMs = Date.now();
-  const ANR_DELAY = 10000;
-  if (!r.nextRoundAt || r.nextRoundAt < nowMs - 1000) {
-    // Use a transaction so only one client wins the write
-    db.ref('rooms/' + roomId + '/nextRoundAt').transaction(cur => {
-      if (cur && cur > nowMs - 1000) return; // already written
-      return nowMs + ANR_DELAY;
-    });
-    db.ref('rooms/' + roomId + '/roundEndedAt').set(nowMs);
-    db.ref('rooms/' + roomId + '/nextRoundStarted').set(false);
+    </div>`);
+  const nowMs=Date.now(),ANR_DELAY=10000;
+  if(!r.nextRoundAt||r.nextRoundAt<nowMs-1000){
+    db.ref('rooms/'+roomId+'/nextRoundAt').transaction(cur=>{if(cur&&cur>nowMs-1000)return;return nowMs+ANR_DELAY;});
+    db.ref('rooms/'+roomId+'/roundEndedAt').set(nowMs);
+    db.ref('rooms/'+roomId+'/nextRoundStarted').set(false);
   }
- 
-  // Start the local countdown display
-  startAutoNextCountdown(r.nextRoundAt && r.nextRoundAt > nowMs ? r.nextRoundAt : nowMs + ANR_DELAY);
-}
-// ══════════════════════════════════════════
-// ENHANCED CARD DROP UX
-// ══════════════════════════════════════════
-function dropFeedback(n, matchesLast, noPick) {
-  SoundManager.play('cardDrop');
-  Haptics.soft();
-  if (n >= 3 || noPick) {
-    showFloatMsg(n >= 3 ? `✨ Perfect Drop!` : `✓ No Pick Required`, 'green-msg', 1600);
-  }
+  startAutoNextCountdown(r.nextRoundAt&&r.nextRoundAt>nowMs?r.nextRoundAt:nowMs+ANR_DELAY);
 }
 
-function pickFeedback() {
-  SoundManager.play('cardPick');
-}
+function dropFeedback(n,matchesLast,noPick){SoundManager.play('cardDrop');Haptics.soft();if(n>=3||noPick)showFloatMsg(n>=3?`✨ Perfect Drop!`:`✓ No Pick Required`,'green-msg',1600);}
+function pickFeedback(){SoundManager.play('cardPick');}
 
-// ══════════════════════════════════════════
-// ENHANCED STATUS LABELS
-// ══════════════════════════════════════════
-function getStatusBadge(p, r) {
-  if (p.left && p.afkKicked) return `<span class="chip-status status-left">AFK Kicked</span>`;
-  if (p.left) return `<span class="chip-status status-left">Left</span>`;
-  if (p.eliminated) return `<span class="chip-status status-out">Out</span>`;
-  if (r.roundWinnerId === p.id) return `<span class="chip-status status-winner">Winner</span>`;
-  const afk = p.afkCount || 0;
-  const afkBadge = (afk > 0 && !p.left && !p.eliminated)
-    ? `<span class="chip-status status-afk" title="AFK warnings">⚠️ ${afk}/${AFK_LIMIT}</span>`
-    : '';
-  if (p.id === r.currentTurnId) {
-    const phase = r.phase || 'drop';
-    if (phase === 'pick') return afkBadge + `<span class="chip-status status-picking">Picking</span>`;
-    return afkBadge + `<span class="chip-status status-playing">Playing</span>`;
+function getStatusBadge(p,r){
+  if(p.left&&p.afkKicked)return`<span class="chip-status status-left">AFK Kicked</span>`;
+  if(p.left)return`<span class="chip-status status-left">Left</span>`;
+  if(p.eliminated)return`<span class="chip-status status-out">Out</span>`;
+  if(r.roundWinnerId===p.id)return`<span class="chip-status status-winner">Winner</span>`;
+  const afk=p.afkCount||0;
+  const afkBadge=(afk>0&&!p.left&&!p.eliminated)?`<span class="chip-status status-afk" title="AFK warnings">⚠️ ${afk}/${AFK_LIMIT}</span>`:'';
+  if(p.id===r.currentTurnId){
+    const phase=r.phase||'drop';
+    if(isBot(p.id))return afkBadge+`<span class="chip-status status-thinking">Thinking</span>`;
+    if(phase==='pick')return afkBadge+`<span class="chip-status status-picking">Picking</span>`;
+    return afkBadge+`<span class="chip-status status-playing">Playing</span>`;
   }
   return afkBadge;
 }
 
-// ══════════════════════════════════════════
-// INIT ENHANCED UI ELEMENTS
-// ══════════════════════════════════════════
-function initEnhancedUI() {
-  // YOUR TURN banner
-  if (!document.getElementById('your-turn-banner')) {
-    const banner = document.createElement('div');
-    banner.id = 'your-turn-banner';
-    banner.innerHTML = `<div class="ytb-inner"><span class="ytb-icon">🎯</span> Your Turn!</div>`;
-    document.body.appendChild(banner);
-  }
-  // Float message
-  if (!document.getElementById('float-msg')) {
-    const fm = document.createElement('div');
-    fm.id = 'float-msg';
-    document.body.appendChild(fm);
-  }
-  // Pick helper
-  if (!document.getElementById('pick-helper')) {
-    const ph = document.createElement('div');
-    ph.id = 'pick-helper';
-    ph.textContent = '🃏 Pick one card to continue';
-    document.body.appendChild(ph);
-  }
-  // Mute button
-  if (!document.getElementById('mute-btn')) {
-    const mb = document.createElement('button');
-    mb.id = 'mute-btn';
-    mb.textContent = '🔊';
-    mb.title = 'Toggle sound';
-    mb.onclick = toggleMute;
-    document.body.appendChild(mb);
-  }
-  // Winner spotlight
-  const ws = document.getElementById('screen-winner');
-  if (ws && !ws.querySelector('.winner-spotlight')) {
-    const spot = document.createElement('div');
-    spot.className = 'winner-spotlight';
-    ws.insertBefore(spot, ws.firstChild);
-  }
+function initEnhancedUI(){
+  if(!document.getElementById('your-turn-banner')){const banner=document.createElement('div');banner.id='your-turn-banner';banner.innerHTML=`<div class="ytb-inner"><span class="ytb-icon">🎯</span> Your Turn!</div>`;document.body.appendChild(banner);}
+  if(!document.getElementById('float-msg')){const fm=document.createElement('div');fm.id='float-msg';document.body.appendChild(fm);}
+  if(!document.getElementById('pick-helper')){const ph=document.createElement('div');ph.id='pick-helper';ph.textContent='🃏 Pick one card to continue';document.body.appendChild(ph);}
+  if(!document.getElementById('mute-btn')){const mb=document.createElement('button');mb.id='mute-btn';mb.textContent='🔊';mb.title='Toggle sound';mb.onclick=toggleMute;document.body.appendChild(mb);}
+  const ws=document.getElementById('screen-winner');
+  if(ws&&!ws.querySelector('.winner-spotlight')){const spot=document.createElement('div');spot.className='winner-spotlight';ws.insertBefore(spot,ws.firstChild);}
 }
 
+// ─── AFK SYSTEM ───
+const AFK_LIMIT=3;
+function resetAfk(){if(!roomId||!myId)return;db.ref(`rooms/${roomId}/players/${myId}/afkCount`).set(0);}
 
-// ══════════════════════════════════════════
-// AFK KICK SYSTEM
-// ══════════════════════════════════════════
-const AFK_LIMIT = 3;
-
-function resetAfk() {
-  if (!roomId || !myId) return;
-  db.ref(`rooms/${roomId}/players/${myId}/afkCount`).set(0);
-}
-
-// Called by the LEADER to enforce AFK for a player who left/closed tab
-async function enforceAfkForPlayer(pid, phase) {
-  if (!pid) return;
-  try {
-    const snap = await db.ref(`rooms/${roomId}/players/${pid}/afkCount`).get();
-    const current = (snap.val() || 0) + 1;
+async function enforceAfkForPlayer(pid,phase){
+  if(!pid||isBot(pid))return; // Bots don't get AFK kicked
+  try{
+    const snap=await db.ref(`rooms/${roomId}/players/${pid}/afkCount`).get();
+    const current=(snap.val()||0)+1;
     await db.ref(`rooms/${roomId}/players/${pid}/afkCount`).set(current);
-
-    if (current >= AFK_LIMIT) {
-      // Boot this AFK player
-      const roomSnap = await db.ref('rooms/' + roomId).get();
-      const fresh = roomSnap.val();
-      if (!fresh || fresh.currentTurnId !== pid) return; // already moved on
-
-      const updates = {};
-      const pendingRaw = fresh.pendingDroppedCards;
-      const pending = pendingRaw ? (Array.isArray(pendingRaw) ? pendingRaw : Object.values(pendingRaw)) : [];
-      if (pending.length > 0) {
-        updates.discardPile = [...(fresh.discardPile || []), ...pending];
-        updates.pendingDroppedCards = null;
-        updates.lastDroppedValue = pending[0].value;
+    if(current>=AFK_LIMIT){
+      const roomSnap=await db.ref('rooms/'+roomId).get();const fresh=roomSnap.val();
+      if(!fresh||fresh.currentTurnId!==pid)return;
+      const updates={};
+      const pendingRaw=fresh.pendingDroppedCards;
+      const pending=pendingRaw?(Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw)):[];
+      if(pending.length>0){updates.discardPile=[...(fresh.discardPile||[]),...pending];updates.pendingDroppedCards=null;updates.lastDroppedValue=pending[0].value;}
+      updates[`players/${pid}/left`]=true;updates[`players/${pid}/eliminated`]=true;updates[`players/${pid}/afkKicked`]=true;updates[`hands/${pid}`]=[];
+      if(fresh.pendingShowPlayerId===pid)updates.pendingShowPlayerId=null;
+      const newOrder=(fresh.turnOrder||[]).filter(id=>id!==pid);updates.turnOrder=newOrder;
+      const remaining=Object.values(fresh.players||{}).filter(p=>p.id!==pid&&!p.eliminated&&!p.left);
+      if(remaining.length<=1){updates.status='finished';updates.finalWinner=remaining[0]||null;}
+      else if(newOrder.length>0){updates.currentTurnId=newOrder[0];updates.phase='drop';updates.turnStartTime=Date.now();}
+      await db.ref('rooms/'+roomId).update(updates);
+      toast(`⚠️ ${fresh.players?.[pid]?.name||'Player'} removed for being AFK.`);
+    }else{
+      const roomSnap=await db.ref('rooms/'+roomId).get();const fresh=roomSnap.val();
+      if(!fresh||fresh.currentTurnId!==pid)return;
+      if(phase==='pick'){
+        let deck=[...(fresh.deck||[])];
+        if(!deck.length){let discard=[...(fresh.discardPile||[])];const topCard=discard.pop();const newDeck=shuffleDeck([...discard]);await db.ref('rooms/'+roomId).update({deck:newDeck,discardPile:topCard?[topCard]:[]});deck=newDeck;}
+        const pickedCard=deck.shift();let hand=[...(fresh.hands?.[pid]||[])];
+        const pendingRaw=fresh.pendingDroppedCards||[];const pending=Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw);
+        const pendingIds=new Set(pending.map(c=>c.id));hand=hand.filter(c=>!pendingIds.has(c.id));hand.push(pickedCard);
+        await db.ref('rooms/'+roomId).update({deck,[`hands/${pid}`]:hand,discardPile:[...(fresh.discardPile||[]),...pending],pendingDroppedCards:null});
       }
-      updates[`players/${pid}/left`] = true;
-      updates[`players/${pid}/eliminated`] = true;
-      updates[`players/${pid}/afkKicked`] = true;
-      updates[`hands/${pid}`] = [];
-      if (fresh.pendingShowPlayerId === pid) updates.pendingShowPlayerId = null;
-
-      const newOrder = (fresh.turnOrder || []).filter(id => id !== pid);
-      updates.turnOrder = newOrder;
-      const remaining = Object.values(fresh.players || {}).filter(p => p.id !== pid && !p.eliminated && !p.left);
-
-      if (remaining.length <= 1) {
-        updates.status = 'finished';
-        updates.finalWinner = remaining[0] || null;
-      } else if (newOrder.length > 0) {
-        updates.currentTurnId = newOrder[0];
-        updates.phase = 'drop';
-        updates.turnStartTime = Date.now();
-      }
-      await db.ref('rooms/' + roomId).update(updates);
-      toast(`⚠️ ${fresh.players?.[pid]?.name || 'Player'} removed for being AFK.`);
-    } else {
-      // Just skip their turn — advance with a grace note in DB
-      const roomSnap = await db.ref('rooms/' + roomId).get();
-      const fresh = roomSnap.val();
-      if (!fresh || fresh.currentTurnId !== pid) return; // already moved on
-
-      if (phase === 'pick') {
-        // Auto-pick from deck for them
-        let deck = [...(fresh.deck || [])];
-        if (!deck.length) {
-          let discard = [...(fresh.discardPile || [])];
-          const topCard = discard.pop();
-          const newDeck = shuffleDeck([...discard]);
-          await db.ref('rooms/' + roomId).update({ deck: newDeck, discardPile: topCard ? [topCard] : [] });
-          deck = newDeck;
-        }
-        const pickedCard = deck.shift();
-        let hand = [...(fresh.hands?.[pid] || [])];
-        const pendingRaw = fresh.pendingDroppedCards || [];
-        const pending = Array.isArray(pendingRaw) ? pendingRaw : Object.values(pendingRaw);
-        const pendingIds = new Set(pending.map(c => c.id));
-        hand = hand.filter(c => !pendingIds.has(c.id));
-        hand.push(pickedCard);
-        await db.ref('rooms/' + roomId).update({
-          deck,
-          [`hands/${pid}`]: hand,
-          discardPile: [...(fresh.discardPile || []), ...pending],
-          pendingDroppedCards: null,
-        });
-      }
-
-      // Advance turn
-      const order = (fresh.turnOrder || []).filter(id => { const p = fresh.players?.[id]; return p && !p.eliminated && !p.left && id !== pid; });
-      // include pid if not eliminated yet
-      const fullOrder = (fresh.turnOrder || []).filter(id => { const p = fresh.players?.[id]; return p && !p.eliminated && !p.left; });
-      const currIndex = fullOrder.indexOf(pid);
-      const nextPid = fullOrder[(currIndex + 1) % fullOrder.length] || fullOrder[0];
-      if (nextPid && nextPid !== pid) {
-        await db.ref('rooms/' + roomId).update({
-          currentTurnId: nextPid,
-          phase: 'drop',
-          turnStartTime: Date.now(),
-          pendingDroppedCards: null
-        });
-      }
-      const afkLeft = AFK_LIMIT - current;
-      toast(`⏰ ${fresh.players?.[pid]?.name || 'Player'} AFK — ${afkLeft} warning(s) left before removal.`);
+      const fullOrder=(fresh.turnOrder||[]).filter(id=>{const p=fresh.players?.[id];return p&&!p.eliminated&&!p.left;});
+      const currIndex=fullOrder.indexOf(pid);
+      const nextPid=fullOrder[(currIndex+1)%fullOrder.length]||fullOrder[0];
+      if(nextPid&&nextPid!==pid)await db.ref('rooms/'+roomId).update({currentTurnId:nextPid,phase:'drop',turnStartTime:Date.now(),pendingDroppedCards:null});
+      const afkLeft=AFK_LIMIT-current;
+      toast(`⏰ ${fresh.players?.[pid]?.name||'Player'} AFK — ${afkLeft} warning(s) left.`);
     }
-  } catch(e) { console.warn('enforceAfkForPlayer error:', e); }
+  }catch(e){console.warn('enforceAfkForPlayer error:',e);}
 }
 
-async function incrementAfkAndAct(action) {
-  if (!roomId || !myId) return;
-  // Read current AFK count
-  const snap = await db.ref(`rooms/${roomId}/players/${myId}/afkCount`).get();
-  const current = (snap.val() || 0) + 1;
-
-  if (current >= AFK_LIMIT) {
-    // Boot the player — mark as eliminated + left, advance turn
+async function incrementAfkAndAct(action){
+  if(!roomId||!myId)return;
+  const snap=await db.ref(`rooms/${roomId}/players/${myId}/afkCount`).get();
+  const current=(snap.val()||0)+1;
+  if(current>=AFK_LIMIT){
     await db.ref(`rooms/${roomId}/players/${myId}/afkCount`).set(current);
     toast(`🚫 You were removed for being AFK ${AFK_LIMIT} times.`);
-    showFloatMsg(`🚫 AFK Kicked!`, 'red-msg', 3000);
+    showFloatMsg(`🚫 AFK Kicked!`,'red-msg',3000);
     await bootAfkPlayer();
-  } else {
-    // Just increment and do the normal auto-action
+  }else{
     await db.ref(`rooms/${roomId}/players/${myId}/afkCount`).set(current);
-    const left = AFK_LIMIT - current;
-    toast(`⚠️ AFK warning — ${left} more will remove you from the game.`);
-    showFloatMsg(`⚠️ AFK ${current}/${AFK_LIMIT}`, '', 2000);
-    if (action === 'skip') {
-      await advanceTurn(gameSnap);
-    } else if (action === 'pick') {
-      await autoPickDeck();
-    }
+    const left=AFK_LIMIT-current;
+    toast(`⚠️ AFK warning — ${left} more will remove you.`);
+    showFloatMsg(`⚠️ AFK ${current}/${AFK_LIMIT}`,'',2000);
+    if(action==='skip')await advanceTurn(gameSnap);
+    else if(action==='pick')await autoPickDeck();
   }
 }
 
-// Menu Functions
-function toggleGameMenu() {
-  document.getElementById('game-menu').classList.toggle('show');
+async function bootAfkPlayer(){
+  const snap=await db.ref('rooms/'+roomId).get();const fresh=snap.val();if(!fresh)return;
+  const wasMyTurn=fresh.currentTurnId===myId;
+  const pendingRaw=fresh.pendingDroppedCards;
+  const pending=pendingRaw?(Array.isArray(pendingRaw)?pendingRaw:Object.values(pendingRaw)):[];
+  const updates={};
+  if(pending.length>0){updates.discardPile=[...(fresh.discardPile||[]),...pending];updates.pendingDroppedCards=null;updates.lastDroppedValue=pending[0].value;}
+  updates[`players/${myId}/left`]=true;updates[`players/${myId}/eliminated`]=true;updates[`players/${myId}/afkKicked`]=true;updates[`hands/${myId}`]=[];
+  if(fresh.pendingShowPlayerId===myId)updates.pendingShowPlayerId=null;
+  const newOrder=(fresh.turnOrder||[]).filter(pid=>pid!==myId);updates.turnOrder=newOrder;
+  const remaining=Object.values(fresh.players||{}).filter(p=>p.id!==myId&&!p.eliminated&&!p.left);
+  if(remaining.length<=1){updates.status='finished';updates.finalWinner=remaining[0]||null;}
+  else if(wasMyTurn&&newOrder.length>0){updates.currentTurnId=newOrder[0];updates.phase='drop';updates.turnStartTime=Date.now();}
+  await db.ref('rooms/'+roomId).update(updates);
+  clearInterval(timerInt);if(roomRef)roomRef.off('value');if(chatRef)chatRef.off('value');
+  setTimeout(()=>location.reload(),2500);
 }
 
-function showLastRoundResult() {
-  document.getElementById('game-menu').classList.remove('show');
-  if (!gameSnap || !gameSnap.roundScores) {
-    toast("No previous round result available");
-    return;
-  }
-  showRoundResultEnhanced(gameSnap);
-}
-
-function toggleChatFromMenu() {
-  document.getElementById('game-menu').classList.remove('show');
-  toggleChat();
-}
-
-// Close menu when clicking outside
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('#game-menu') && !e.target.closest('.menu-btn')) {
-    document.getElementById('game-menu').classList.remove('show');
-  }
-});
-
-async function bootAfkPlayer() {
-  const snap = await db.ref('rooms/' + roomId).get();
-  const fresh = snap.val();
-  if (!fresh) return;
-
-  const wasMyTurn = fresh.currentTurnId === myId;
-  const pendingRaw = fresh.pendingDroppedCards;
-  const pending = pendingRaw ? (Array.isArray(pendingRaw) ? pendingRaw : Object.values(pendingRaw)) : [];
-
-  const updates = {};
-  // Return any pending dropped cards to discard pile
-  if (pending.length > 0) {
-    updates.discardPile = [...(fresh.discardPile || []), ...pending];
-    updates.pendingDroppedCards = null;
-    updates.lastDroppedValue = pending[0].value;
-  }
-  updates[`players/${myId}/left`] = true;
-  updates[`players/${myId}/eliminated`] = true;
-  updates[`players/${myId}/afkKicked`] = true;
-  updates[`hands/${myId}`] = [];
-  if (fresh.pendingShowPlayerId === myId) updates.pendingShowPlayerId = null;
-
-  const newOrder = (fresh.turnOrder || []).filter(pid => pid !== myId);
-  updates.turnOrder = newOrder;
-
-  const remaining = Object.values(fresh.players || {}).filter(p => p.id !== myId && !p.eliminated && !p.left);
-
-  if (remaining.length <= 1) {
-    updates.status = 'finished';
-    updates.finalWinner = remaining[0] || null;
-  } else if (wasMyTurn && newOrder.length > 0) {
-    updates.currentTurnId = newOrder[0];
-    updates.phase = 'drop';
-    updates.turnStartTime = Date.now();
-  }
-
-  await db.ref('rooms/' + roomId).update(updates);
-
-  // Clean up locally
-  clearInterval(timerInt);
-  if (roomRef) roomRef.off('value');
-  if (chatRef) chatRef.off('value');
-  setTimeout(() => location.reload(), 2500);
-}
-
+// ─── MENU ───
+function toggleGameMenu(){document.getElementById('game-menu').classList.toggle('show');}
+function showLastRoundResult(){document.getElementById('game-menu').classList.remove('show');if(!gameSnap||!gameSnap.roundScores){toast("No previous round result available");return;}showRoundResultEnhanced(gameSnap);}
+function toggleChatFromMenu(){document.getElementById('game-menu').classList.remove('show');toggleChat();}
+document.addEventListener('click',(e)=>{if(!e.target.closest('#game-menu')&&!e.target.closest('.menu-btn'))document.getElementById('game-menu').classList.remove('show');});
 </script>
 </body>
 </html>
